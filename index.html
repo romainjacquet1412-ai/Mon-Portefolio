@@ -64,6 +64,25 @@
             z-index: 2;
         }
 
+        /* --- Barres de recherche en blanc --- */
+        #crSearch,
+        #veilleSearch {
+            background-color: #ffffff !important;
+            color: #111827 !important;
+            border-color: #e5e7eb !important;
+        }
+
+        #crSearch::placeholder,
+        #veilleSearch::placeholder {
+            color: #6b7280 !important;
+        }
+
+        .input-group-text {
+            background-color: #ffffff !important;
+            color: var(--accent-deep) !important;
+            border-color: #e5e7eb !important;
+        }
+
         /* --- Animations --- */
         .reveal {
             opacity: 0;
@@ -881,11 +900,11 @@
                     <!-- Barre de recherche des comptes rendus -->
                     <div class="mx-auto" style="max-width: 650px;">
                         <div class="input-group">
-                            <span class="input-group-text border-0 px-3" style="background: var(--glass); color: var(--accent-bright); border: 1px solid var(--border-subtle) !important; border-right: none !important; border-radius: 14px 0 0 14px;">
+                            <span class="input-group-text border-0 px-3" style="background: #ffffff; color: var(--accent-deep); border: 1px solid #e5e7eb !important; border-right: none !important; border-radius: 14px 0 0 14px;">
                                 <i class="fas fa-search"></i>
                             </span>
-                            <input type="text" id="crSearch" class="form-control border-0 text-white shadow-none py-3"
-                                   style="background: var(--glass); border: 1px solid var(--border-subtle) !important; border-left: none !important; border-radius: 0 14px 14px 0;"
+                            <input type="text" id="crSearch" class="form-control border-0 text-dark shadow-none py-3"
+                                   style="background: #ffffff; border: 1px solid #e5e7eb !important; border-left: none !important; border-radius: 0 14px 14px 0;"
                                    placeholder="Rechercher un compte rendu (ex: GLPI, Java, PHP, GSB, Kali...)">
                         </div>
                         <div id="crSearchInfo" class="small mt-2" style="color: var(--muted); display: none;"></div>
@@ -2372,11 +2391,11 @@
                 <div class="row g-3 align-items-center mb-5">
                     <div class="col-lg-8">
                         <div class="input-group">
-                            <span class="input-group-text border-0 px-3" style="background: var(--glass); color: var(--accent-bright); border: 1px solid var(--border-subtle) !important; border-right: none !important; border-radius: 14px 0 0 14px;">
+                            <span class="input-group-text border-0 px-3" style="background: #ffffff; color: var(--accent-deep); border: 1px solid #e5e7eb !important; border-right: none !important; border-radius: 14px 0 0 14px;">
                                 <i class="fas fa-search"></i>
                             </span>
-                            <input type="text" id="veilleSearch" class="form-control border-0 text-white shadow-none py-3"
-                                   style="background: var(--glass); border: 1px solid var(--border-subtle) !important; border-left: none !important; border-radius: 0 14px 14px 0;"
+                            <input type="text" id="veilleSearch" class="form-control border-0 text-dark shadow-none py-3"
+                                   style="background: #ffffff; border: 1px solid #e5e7eb !important; border-left: none !important; border-radius: 0 14px 14px 0;"
                                    placeholder="Rechercher un sujet, une date ou une source (ex: ANSSI, MCP, DeepSeek, AD)...">
                         </div>
                     </div>
