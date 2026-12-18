@@ -726,40 +726,6 @@
         }
 
         /* --- Veille --- */
-        .veille-table {
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: var(--shadow-soft);
-            background: var(--glass);
-            border: 1px solid var(--border-subtle);
-        }
-
-        .veille-table table {
-            color: var(--text) !important;
-            margin-bottom: 0;
-        }
-
-        .veille-table thead th {
-            background: rgba(56, 189, 248, 0.18) !important;
-            color: #bae6fd !important;
-            padding: 18px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border-accent) !important;
-        }
-
-        .veille-table tbody td {
-            padding: 18px;
-            border-bottom: 1px solid var(--border-subtle) !important;
-            color: #d8d6de;
-            vertical-align: middle;
-            background: transparent !important;
-            transition: background 0.2s ease;
-        }
-
-        .veille-table tbody tr:hover td {
-            background: rgba(56, 189, 248, 0.06) !important;
-        }
-
         .badge.bg-primary {
             background: var(--accent-grad) !important;
             color: #ffffff !important;
@@ -2469,30 +2435,30 @@
                     </p>
                 </div>
 
-                <!-- 5 OUTILS DE VEILLE (CLIQUABLES POUR VOIR LA CAPTURE) -->
+                <!-- 5 OUTILS SIMPLES DE VEILLE (CLIQUABLES POUR VOIR LA CAPTURE) -->
                 <div class="mb-5 pb-3">
                     <h4 class="fw-bold mb-2 text-center" style="color:var(--accent-bright);">
-                        <i class="fas fa-tools me-2"></i>Mes 5 Outils de Veille
+                        <i class="fas fa-tools me-2"></i>Mes 5 Outils de Veille (Simples & Efficaces)
                     </h4>
                     <p class="text-center small mb-4" style="color:var(--muted);">Cliquez sur un outil pour afficher la capture d'écran de mon paramétrage</p>
                     <div class="row g-3 justify-content-center">
-                        <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('feedly')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
-                                    <i class="fas fa-rss"></i>
-                                </div>
-                                <h6 class="fw-bold mb-2">1. Feedly</h6>
-                                <p class="small mb-2" style="color:var(--muted);">Flux RSS de sites fiables (IT Connect, ANSSI) au même endroit.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
-                            </div>
-                        </div>
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('alertes')">
                                 <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
                                     <i class="fas fa-bell"></i>
                                 </div>
-                                <h6 class="fw-bold mb-2">2. Google Alertes</h6>
-                                <p class="small mb-2" style="color:var(--muted);">Alertes e-mail auto sur « IA cybersécurité » et « IA réseau ».</p>
+                                <h6 class="fw-bold mb-2">1. Google Alertes</h6>
+                                <p class="small mb-2" style="color:var(--muted);">Un mot-clé saisi = les actus arrivent directement par e-mail.</p>
+                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg">
+                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('feedly')">
+                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                    <i class="fas fa-rss"></i>
+                                </div>
+                                <h6 class="fw-bold mb-2">2. Feedly</h6>
+                                <p class="small mb-2" style="color:var(--muted);">Regroupe tous mes sites tech fiables au même endroit.</p>
                                 <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
@@ -2502,7 +2468,7 @@
                                     <i class="fab fa-youtube"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">3. YouTube</h6>
-                                <p class="small mb-2" style="color:var(--muted);">Vidéos tech et démos rapides pour bien visualiser les nouveautés.</p>
+                                <p class="small mb-2" style="color:var(--muted);">Des vidéos courtes pour comprendre visuellement les nouveautés.</p>
                                 <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
@@ -2512,7 +2478,7 @@
                                     <i class="fab fa-linkedin"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">4. LinkedIn</h6>
-                                <p class="small mb-2" style="color:var(--muted);">Suivi d'experts IT et d'éditeurs (Mistral, OpenAI, ANSSI).</p>
+                                <p class="small mb-2" style="color:var(--muted);">Suivre les comptes officiels (ANSSI, Mistral, OpenAI) en direct.</p>
                                 <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
@@ -2521,8 +2487,8 @@
                                 <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
                                     <i class="fas fa-robot"></i>
                                 </div>
-                                <h6 class="fw-bold mb-2">5. Assistant IA</h6>
-                                <p class="small mb-2" style="color:var(--muted);">Synthèse d'articles techniques et analyse de l'impact SISR.</p>
+                                <h6 class="fw-bold mb-2">5. ChatGPT / Gemini</h6>
+                                <p class="small mb-2" style="color:var(--muted);">Résume un article technique long en quelques points simples.</p>
                                 <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
@@ -2875,32 +2841,32 @@
             }
         });
 
-        // Modale des captures d'écran de paramétrage des outils
+        // Modale des captures d'écran de paramétrage des 5 outils les plus simples
         const outilsConfig = {
-            feedly: {
-                title: "Paramétrage Feedly (Flux RSS)",
-                img: "capture-feedly.png",
-                desc: "Mes dossiers RSS organisés par thèmes : Cybersécurité (ANSSI, CERT-FR), Réseaux (IT Connect) et Intelligence Artificielle."
-            },
             alertes: {
-                title: "Paramétrage Google Alertes",
+                title: "1. Paramétrage Google Alertes",
                 img: "capture-alertes.png",
-                desc: "Alertes e-mail hebdomadaires configurées sur les mots-clés « IA cybersécurité », « IA réseau » et « AI Act »."
+                desc: "Très simple : on tape un mot-clé (ex: « IA cybersécurité » ou « IA réseau ») et on reçoit automatiquement les articles par e-mail chaque semaine."
+            },
+            feedly: {
+                title: "2. Paramétrage Feedly",
+                img: "capture-feedly.png",
+                desc: "Lecteur de flux RSS gratuit qui rassemble au même endroit les articles de mes sources fiables (IT Connect, ANSSI, CERT-FR)."
             },
             youtube: {
-                title: "Paramétrage YouTube",
+                title: "3. Paramétrage YouTube",
                 img: "capture-youtube.png",
-                desc: "Mes abonnements aux chaînes tech, réseaux et IA avec notifications activées pour les résumés de la semaine."
+                desc: "Abonnements à quelques chaînes tech et réseaux pour comprendre visuellement les nouveautés grâce à des vidéos courtes."
             },
             linkedin: {
-                title: "Paramétrage LinkedIn",
+                title: "4. Paramétrage LinkedIn",
                 img: "capture-linkedin.png",
-                desc: "Abonnements aux comptes officiels (ANSSI, Mistral AI, Microsoft, OpenAI) et experts IT/SISR."
+                desc: "Suivi des pages officielles (ANSSI, Mistral AI, OpenAI, Microsoft) pour voir les annonces importantes dès leur sortie."
             },
             ia: {
-                title: "Paramétrage Assistant IA",
+                title: "5. Utilisation de ChatGPT / Gemini",
                 img: "capture-ia.png",
-                desc: "Exemple de prompt structuré utilisé pour résumer un article technique et identifier son impact sur une infrastructure SISR."
+                desc: "Permet de résumer rapidement un article technique long en 3 points simples et de comprendre son impact en SISR."
             }
         };
 
