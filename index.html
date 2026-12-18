@@ -7,25 +7,28 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
     <style>
         :root {
-            --bg: #090d14;
-            --bg-elevated: #0f1724;
-            --bg-card: rgba(15, 23, 36, 0.85);
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --accent: #3b82f6;
-            --accent-bright: #60a5fa;
-            --accent-deep: #2563eb;
-            --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-            --border-subtle: rgba(148, 163, 184, 0.14);
-            --border-accent: rgba(59, 130, 246, 0.45);
-            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
-            --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.5);
+            --bg: #05070a;
+            --bg-surface: #0b0f17;
+            --bg-surface-2: #111827;
+            --bg-glass: rgba(11, 15, 23, 0.72);
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --muted: #8492a6;
+            --accent: #38bdf8;
+            --accent-2: #10b981;
+            --accent-soft: rgba(56, 189, 248, 0.12);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --border-accent: rgba(56, 189, 248, 0.45);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
         }
 
         html {
@@ -37,33 +40,59 @@
             color: var(--text);
             background-color: var(--bg);
             overflow-x: hidden;
-            line-height: 1.7;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
 
         h1, h2, h3, h4, h5, h6, .navbar-brand, .section-title, .semester-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.025em;
         }
 
-        /* --- Arrière-plan sobre & professionnel (Grille technique + Halo subtil) --- */
-        .sky-backdrop {
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        /* --- Arrière-plan architecturé façon Linear / Vercel --- */
+        .ambient-bg {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
             background-color: var(--bg);
-            background-image:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 65%),
-                radial-gradient(ellipse 60% 40% at 85% 20%, rgba(30, 64, 175, 0.08), transparent 60%),
-                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+            overflow: hidden;
         }
 
-        .sky-backdrop::after {
-            content: '';
+        .ambient-grid {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 50%, transparent 45%, var(--bg) 100%);
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 90%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 90%);
+        }
+
+        .ambient-glow-1 {
+            position: absolute;
+            top: -18%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 70%);
+            filter: blur(60px);
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+            filter: blur(80px);
         }
 
         .page-content {
@@ -71,11 +100,11 @@
             z-index: 2;
         }
 
-        /* --- Animations subtiles --- */
+        /* --- Animations --- */
         .reveal {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal.active {
@@ -83,8 +112,13 @@
             transform: translateY(0);
         }
 
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+        }
+
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -93,383 +127,471 @@
                 animation: none !important;
                 transition: none !important;
             }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-            }
+            .reveal { opacity: 1 !important; transform: none !important; }
         }
 
-        /* --- Navbar --- */
+        /* --- Navbar flottante (Floating Pill) --- */
+        .nav-wrapper {
+            position: fixed;
+            top: 18px;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            padding: 0 16px;
+        }
+
         .navbar {
-            background: rgba(9, 13, 20, 0.88) !important;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            transition: all 0.25s ease;
+            background: rgba(8, 12, 18, 0.78) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 14px 10px 20px;
+            max-width: 1180px;
+            margin: 0 auto;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
         }
 
         .navbar-brand {
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text) !important;
-            font-size: 1.3rem;
+            font-size: 1.05rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            letter-spacing: -0.02em;
         }
 
         .brand-bolt {
-            width: 34px;
-            height: 34px;
+            width: 30px;
+            height: 30px;
             border-radius: 9px;
-            background: rgba(59, 130, 246, 0.14);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            color: var(--accent-bright);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .navbar-brand:hover .brand-bolt {
-            background: rgba(59, 130, 246, 0.22);
-            transform: scale(1.05);
+            font-size: 0.8rem;
         }
 
         .nav-link {
             color: var(--muted) !important;
             font-weight: 500;
-            font-size: 0.9rem;
-            padding: 8px 13px !important;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            margin: 0 2px;
+            font-size: 0.84rem;
+            padding: 7px 11px !important;
+            border-radius: 999px;
+            transition: color 0.2s ease, background 0.2s ease;
         }
 
         .nav-link:hover, .nav-link.active {
             color: var(--text) !important;
-            background-color: rgba(148, 163, 184, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Boutons --- */
+        .btn-modern {
+            background: var(--text);
+            color: #05070a;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-modern:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #05070a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-outline-modern {
+            border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-outline-modern:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--border-accent);
+            color: #fff;
+            transform: translateY(-2px);
         }
 
         /* --- Hero --- */
         .hero {
-            padding: 155px 0 95px;
+            padding: 175px 0 110px;
             position: relative;
         }
 
-        .hero-badge {
+        .hero-status {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent-bright);
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            gap: 10px;
+            padding: 6px 14px;
             border-radius: 999px;
-            padding: 6px 16px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: 0.02em;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            color: #a7f3d0;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 26px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-2);
+            animation: pulseDot 2s infinite;
         }
 
         .hero h1 {
-            font-size: 3.6rem;
-            font-weight: 800;
-            margin-bottom: 18px;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            color: var(--text);
+            font-size: clamp(2.8rem, 5.6vw, 4.6rem);
+            font-weight: 700;
+            line-height: 1.03;
+            letter-spacing: -0.04em;
+            margin-bottom: 22px;
         }
 
         .accent-grad-text {
-            background: linear-gradient(95deg, #f8fafc 0%, #93c5fd 60%, #3b82f6 100%);
+            background: linear-gradient(110deg, #ffffff 0%, #e2e8f0 45%, #38bdf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero-img {
-            width: 320px;
-            height: 320px;
-            object-fit: cover;
+        .hero-lead {
+            color: var(--muted);
+            font-size: 1.12rem;
+            max-width: 520px;
+            margin-bottom: 34px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-frame {
+            position: relative;
+            padding: 10px;
             border-radius: 28px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.25), rgba(255, 255, 255, 0.05) 45%, rgba(16, 185, 129, 0.2));
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
         }
 
-        .hero-img:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-accent);
-        }
-
-        /* --- Buttons --- */
-        .btn-modern {
-            background: var(--accent-grad);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 11px 28px;
-            border-radius: 10px;
-            font-weight: 600;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-        }
-
-        .btn-modern:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.08);
-            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
-            color: #ffffff;
-        }
-
-        .btn-modern:active {
-            transform: translateY(0);
-        }
-
-        .btn-outline-modern {
-            border: 1px solid var(--border-subtle);
-            background: rgba(15, 23, 36, 0.7);
-            color: var(--text);
-            padding: 11px 26px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-outline-modern:hover {
-            background: rgba(59, 130, 246, 0.12);
-            border-color: var(--border-accent);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline-modern:active {
-            transform: translateY(0);
-        }
-
-        /* --- Cards Global --- */
-        .card-glass {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 16px;
-            padding: 28px;
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-soft);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            height: 100%;
-            color: var(--text);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-glass:hover {
-            transform: translateY(-5px);
-            border-color: var(--border-accent);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* --- Section Titles --- */
-        .section-title {
-            text-align: center;
-            font-weight: 800;
-            font-size: 2.25rem;
-            margin-bottom: 58px;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
+        .hero-img {
+            width: 330px;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 20px;
             display: block;
-            width: 52px;
-            height: 3px;
-            background: var(--accent);
-            margin: 14px auto 0;
-            border-radius: 10px;
+            filter: contrast(1.03);
+        }
+
+        .hero-chip {
+            position: absolute;
+            bottom: -16px;
+            left: -20px;
+            background: rgba(11, 15, 23, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-chip i {
+            color: var(--accent);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: clamp(2rem, 3.6vw, 2.65rem);
+            color: var(--text);
+            margin-bottom: 0;
         }
 
         .semester-title {
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--accent-bright);
-            margin-bottom: 24px;
-            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 42px 0 22px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
+        }
+
+        .semester-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--accent);
+            display: inline-block;
         }
 
         .semester-title::after {
             content: '';
             flex-grow: 1;
             height: 1px;
-            background: linear-gradient(90deg, var(--border-accent), transparent);
+            background: linear-gradient(90deg, var(--border-strong), transparent);
         }
 
-        section {
-            padding: 88px 0;
+        /* --- Bento Cards --- */
+        .bento-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            opacity: 0.6;
+        }
+
+        .bento-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+
+        .info-row i {
+            color: var(--accent);
+            width: 18px;
+            text-align: center;
         }
 
         /* --- Diplomas --- */
         .diploma-icon {
-            font-size: 1.85rem;
-            color: var(--accent-bright);
-            margin-bottom: 18px;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.28);
-            width: 66px;
-            height: 66px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: var(--accent);
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 14px;
-            margin-left: auto;
-            margin-right: auto;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .card-glass:hover .diploma-icon {
-            transform: scale(1.06);
-            background: rgba(59, 130, 246, 0.16);
+            font-size: 1.35rem;
+            margin-bottom: 20px;
         }
 
         /* --- Skills --- */
         .skill-bar {
-            height: 8px;
-            background: rgba(148, 163, 184, 0.15);
-            border-radius: 10px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
             overflow: hidden;
             margin-top: 10px;
         }
 
         .skill-progress {
             height: 100%;
-            background: var(--accent-grad);
-            border-radius: 10px;
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8, #10b981);
+            border-radius: 999px;
             width: 0;
             transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* --- Experience Timeline --- */
+        /* --- Timeline --- */
         .timeline {
             position: relative;
-            max-width: 1000px;
+            max-width: 920px;
             margin: 0 auto;
+            padding-left: 34px;
         }
 
-        .timeline::after {
+        .timeline::before {
             content: '';
             position: absolute;
-            width: 2px;
-            background: var(--border-subtle);
             top: 0;
             bottom: 0;
-            left: 50%;
-            margin-left: -1px;
+            left: 11px;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--border-strong) 8%, var(--border-strong) 92%, transparent);
         }
 
         .timeline-item {
-            padding: 10px 40px;
             position: relative;
-            width: 50%;
+            margin-bottom: 22px;
         }
 
-        .timeline-item::after {
+        .timeline-item::before {
             content: '';
             position: absolute;
-            width: 14px;
-            height: 14px;
-            right: -7px;
-            background-color: var(--bg);
-            border: 3px solid var(--accent-bright);
-            border-radius: 50%;
+            left: -28px;
             top: 26px;
-            z-index: 1;
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.1);
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
-        .timeline-item:hover::after {
-            background-color: var(--accent-bright);
+        .timeline-item:hover::before {
+            background: var(--accent);
             transform: scale(1.2);
         }
 
-        .left { left: 0; }
-        .right { left: 50%; }
-        .right::after { left: -7px; }
-
         .timeline-content {
-            padding: 22px 24px;
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent);
-            box-shadow: var(--shadow-soft);
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 22px 26px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
         }
 
         .timeline-content:hover {
-            transform: translateY(-3px);
             border-color: var(--border-accent);
+            transform: translateX(4px);
         }
 
-        /* --- Rapports / Accordion --- */
+        .date-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        /* --- Comptes Rendus (Explorer Style) --- */
         .teacher-section {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .teacher-header {
             display: flex;
             align-items: center;
             padding: 18px 24px;
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            box-shadow: var(--shadow-soft);
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
             cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
         .teacher-header:hover {
-            transform: translateY(-2px);
             border-color: var(--border-accent);
+            background: rgba(17, 24, 39, 0.85);
         }
 
         .teacher-avatar {
-            width: 50px;
-            height: 50px;
+            width: 46px;
+            height: 46px;
             border-radius: 12px;
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.26);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
-            color: var(--accent-bright);
+            font-size: 1.15rem;
+            color: var(--accent);
             margin-right: 18px;
             flex-shrink: 0;
         }
 
+        .teacher-chevron {
+            transition: transform 0.25s ease;
+            color: var(--muted);
+        }
+
+        .teacher-header.open .teacher-chevron {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
         .documents-container {
             display: none;
-            margin-top: 20px;
-            margin-bottom: 30px;
+            padding: 20px 4px 26px;
         }
 
         .document-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
             overflow: hidden;
-            box-shadow: var(--shadow-soft);
-            transition: transform 0.22s ease, border-color 0.22s ease;
             height: 100%;
             display: flex;
             flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .document-card:hover {
@@ -478,19 +600,21 @@
         }
 
         .document-img {
-            height: 150px;
+            height: 146px;
             object-fit: cover;
             width: 100%;
-            background: #0b111c;
+            background: #0a0e14;
+            border-bottom: 1px solid var(--border);
         }
 
         .document-img-container {
-            height: 150px;
+            height: 146px;
             overflow: hidden;
-            background: #0b111c;
+            background: #0a0e14;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-bottom: 1px solid var(--border);
         }
 
         .document-content {
@@ -501,83 +625,90 @@
         }
 
         .document-content h6 {
-            color: var(--text);
+            font-size: 0.96rem;
             font-weight: 600;
+            color: var(--text);
             margin-bottom: 6px;
+            line-height: 1.4;
         }
 
         .btn-download-sm {
             width: 100%;
-            background: var(--accent-grad);
-            color: #ffffff;
-            border: none;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.84rem;
+            border-radius: 9px;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: filter 0.2s ease, transform 0.2s ease;
+            transition: all 0.2s ease;
         }
 
         .btn-download-sm:hover {
-            filter: brightness(1.1);
-            transform: translateY(-1px);
-            color: #ffffff;
+            background: var(--accent);
+            color: #05070a;
+            border-color: var(--accent);
         }
 
         .btn-download-sm.alt-dl {
-            background: rgba(148, 163, 184, 0.08) !important;
-            border: 1px solid var(--border-subtle);
-            color: var(--text) !important;
+            background: rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary) !important;
         }
 
         .btn-download-sm.alt-dl:hover {
-            border-color: var(--border-accent);
-            background: rgba(59, 130, 246, 0.14) !important;
-            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #fff !important;
+            border-color: rgba(255, 255, 255, 0.3);
         }
 
         /* --- Veille --- */
-        .badge.bg-primary {
-            background: var(--accent-deep) !important;
-            color: #ffffff !important;
-            font-weight: 600;
+        .search-shell {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-shell:focus-within {
+            border-color: var(--accent);
         }
 
         .alert-synth {
-            background: var(--bg-card);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05));
             border: 1px solid var(--border-accent);
-            color: var(--text);
-            border-radius: 14px;
-            padding: 24px 28px;
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
         }
 
         /* --- Footer --- */
         footer {
-            background: #06090f;
-            border-top: 1px solid var(--border-subtle);
-            color: var(--text);
-            padding: 55px 0 35px;
+            border-top: 1px solid var(--border);
+            background: #030407;
+            padding: 64px 0 40px;
             position: relative;
             z-index: 2;
         }
 
         .social-icon-btn {
             display: inline-flex;
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: rgba(15, 23, 36, 0.9);
-            border: 1px solid var(--border-subtle);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
             color: var(--text);
             align-items: center;
             justify-content: center;
-            margin: 0 8px;
+            margin: 0 6px;
             transition: all 0.2s ease;
             text-decoration: none;
         }
@@ -585,142 +716,162 @@
         .social-icon-btn:hover {
             background: var(--accent);
             border-color: var(--accent);
-            color: #ffffff;
+            color: #05070a;
             transform: translateY(-3px);
         }
 
         .modal-content {
-            background: var(--bg-elevated);
+            background: var(--bg-surface);
             color: var(--text);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
         }
 
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero-img { width: 240px; height: 240px; }
-            .timeline::after { left: 31px; }
-            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
-            .timeline-item::after { left: 24px; }
-            .left::after, .right::after { left: 24px; }
-            .right { left: 0; }
-            .teacher-header { flex-direction: column; text-align: center; gap: 15px; }
-            .teacher-avatar { margin-right: 0; }
+        @media (max-width: 991px) {
+            .navbar { border-radius: 20px; }
+            .hero { padding: 140px 0 80px; }
+            .hero-chip { left: 10px; bottom: -14px; }
+            .hero-img { width: 270px; height: 300px; }
         }
     </style>
 </head>
 <body data-bs-spy="scroll" data-bs-target="#navbar">
 
-    <!-- ARRIERE-PLAN SOBRE & TECHNIQUE -->
-    <div class="sky-backdrop" aria-hidden="true"></div>
+    <!-- ARRIÈRE-PLAN ARCHITECTURÉ -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-grid"></div>
+        <div class="ambient-glow-1"></div>
+        <div class="ambient-glow-2"></div>
+    </div>
 
     <div class="page-content">
-        <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
-            <div class="container">
-                <a class="navbar-brand" href="#home">
-                    <span class="brand-bolt"><i class="fas fa-bolt"></i></span>
-                    <span>Romain Jacquet</span>
-                </a>
-                <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="fas fa-bars"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
-                        <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#diplomas">Diplômes</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#skills">Compétences</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#projects">Projets</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#experience">Expérience</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#compte-rendu">Comptes rendus</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#veille-technologique">Veille</a></li>
-                        <li class="nav-item ms-2">
-                            <a class="btn btn-modern btn-sm px-4" href="#contact">Contact</a>
-                        </li>
-                    </ul>
+        <!-- NAVBAR FLOTTANTE -->
+        <div class="nav-wrapper">
+            <nav id="navbar" class="navbar navbar-expand-lg">
+                <div class="container-fluid px-1">
+                    <a class="navbar-brand" href="#home">
+                        <span class="brand-bolt"><i class="fas fa-bolt"></i></span>
+                        <span>Romain Jacquet</span>
+                    </a>
+                    <button class="navbar-toggler border-0 text-white shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="fas fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#diplomas">Diplômes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#skills">Compétences</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#projects">Projets</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#experience">Expérience</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#compte-rendu">Comptes rendus</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#veille-technologique">Veille</a></li>
+                            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                                <a class="btn btn-modern btn-sm px-4 py-2" href="#contact">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </nav>
+            </nav>
+        </div>
 
+        <!-- HERO -->
         <section id="home" class="hero">
             <div class="container">
-                <div class="row align-items-center flex-column-reverse flex-lg-row">
-                    <div class="col-lg-6 mt-5 mt-lg-0 text-center text-lg-start">
-                        <span class="hero-badge">Portfolio BTS SIO</span>
+                <div class="row align-items-center flex-column-reverse flex-lg-row gy-5">
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <div class="hero-status">
+                            <span class="status-dot"></span>
+                            <span>Portfolio BTS SIO</span>
+                        </div>
                         <h1><span class="accent-grad-text">Romain Jacquet</span></h1>
-                        <p class="lead mb-4" style="color: var(--muted);">Étudiant passionné par l'infrastructure, les réseaux et la cybersécurité. En route vers l'excellence technique.</p>
+                        <p class="hero-lead mx-auto mx-lg-0">Étudiant passionné par l'infrastructure, les réseaux et la cybersécurité. En route vers l'excellence technique.</p>
                         <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
                             <a href="#contact" class="btn btn-modern">Me contacter</a>
-                            <button id="downloadCV" class="btn btn-outline-modern">Télécharger CV <i class="fas fa-download ms-2"></i></button>
+                            <button id="downloadCV" class="btn btn-outline-modern">Télécharger CV <i class="fas fa-download ms-1"></i></button>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center">
-                        <img src="photo.jpeg" alt="Romain Jacquet" class="hero-img">
+                    <div class="col-lg-5 text-center">
+                        <div class="hero-visual">
+                            <div class="hero-frame">
+                                <img src="photo.jpeg" alt="Romain Jacquet" class="hero-img">
+                            </div>
+                            <div class="hero-chip">
+                                <i class="fas fa-shield-halved"></i>
+                                <span>SISR • Infrastructure</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="about reveal">
+        <!-- À PROPOS (BENTO GRID) -->
+        <section id="about" class="reveal">
             <div class="container">
-                <h2 class="section-title">À propos de moi</h2>
-                <div class="row g-5">
-                    <div class="col-lg-6">
-                        <div class="card-glass">
+                <div class="section-header">
+                    <span class="section-kicker">// 01. Profil</span>
+                    <h2 class="section-title">À propos de moi</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="bento-card d-flex flex-column justify-content-center">
                             <h3 class="fw-bold mb-4">Qui suis-je ?</h3>
-                            <p style="color: #cbd5e1;">Je suis Romain Jacquet, étudiant en BTS Services Informatiques aux Organisations (SIO). Passionné par l'informatique et les nouvelles technologies, je possède une solide formation en maintenance informatique, réseaux et téléphonie, avec plusieurs expériences en entreprise qui m'ont permis de développer mes compétences techniques et professionnelles.</p>
-                            <p class="mb-0" style="color: #cbd5e1;">Je suis titulaire du BAC PRO SN option ARED (mention Bien), du B1 (habilitation électrique), du SST (Sauveteur Secouriste du Travail) et du Brevet des Collèges. Je recherche actuellement une alternance pour mettre en pratique mes compétences.</p>
+                            <p style="color: var(--text-secondary);">Je suis Romain Jacquet, étudiant en BTS Services Informatiques aux Organisations (SIO). Passionné par l'informatique et les nouvelles technologies, je possède une solide formation en maintenance informatique, réseaux et téléphonie, avec plusieurs expériences en entreprise qui m'ont permis de développer mes compétences techniques et professionnelles.</p>
+                            <p class="mb-0" style="color: var(--text-secondary);">Je suis titulaire du BAC PRO SN option ARED (mention Bien), du B1 (habilitation électrique), du SST (Sauveteur Secouriste du Travail) et du Brevet des Collèges. Je recherche actuellement une alternance pour mettre en pratique mes compétences.</p>
                         </div>
                     </div>
-                    <div class="col-lg-6">
-                        <div class="card-glass">
+                    <div class="col-lg-5">
+                        <div class="bento-card">
                             <h3 class="fw-bold mb-4">Infos Personnelles</h3>
-                            <ul class="list-unstyled" style="color: #e2e8f0;">
-                                <li class="mb-3"><i class="fas fa-birthday-cake me-3" style="color:var(--accent-bright);"></i> 18 ans</li>
-                                <li class="mb-3"><i class="fas fa-phone me-3" style="color:var(--accent-bright);"></i> 06.31.57.22.39</li>
-                                <li class="mb-3"><i class="fas fa-envelope me-3" style="color:var(--accent-bright);"></i> romain.jacquet1412@orange.fr</li>
-                                <li class="mb-3"><i class="fas fa-map-marker-alt me-3" style="color:var(--accent-bright);"></i> 2 Chemin du Moulin Villeneuve, 05500 Poligny</li>
-                                <li class="mb-3"><i class="fas fa-car me-3" style="color:var(--accent-bright);"></i> Permis B</li>
-                                <li><i class="fas fa-check-circle me-3" style="color:var(--accent-bright);"></i> Disponibilité Immédiate</li>
-                            </ul>
+                            <div class="info-row"><i class="fas fa-birthday-cake"></i><span>18 ans</span></div>
+                            <div class="info-row"><i class="fas fa-phone"></i><span>06.31.57.22.39</span></div>
+                            <div class="info-row"><i class="fas fa-envelope"></i><span>romain.jacquet1412@orange.fr</span></div>
+                            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span>2 Chemin du Moulin Villeneuve, 05500 Poligny</span></div>
+                            <div class="info-row"><i class="fas fa-car"></i><span>Permis B</span></div>
+                            <div class="info-row mb-0"><i class="fas fa-check-circle" style="color:var(--accent-2);"></i><span>Disponibilité Immédiate</span></div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- DIPLÔMES -->
         <section id="diplomas" class="reveal">
             <div class="container">
-                <h2 class="section-title">Diplômes & Certifications</h2>
+                <div class="section-header">
+                    <span class="section-kicker">// 02. Formation</span>
+                    <h2 class="section-title">Diplômes & Certifications</h2>
+                </div>
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-3">
-                        <div class="card-glass text-center">
+                        <div class="bento-card">
                             <div class="diploma-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <h5 class="mt-3">BAC PRO SN (ARED)</h5>
-                            <p class="small fw-bold" style="color:var(--accent-bright);">2025 - Mention Bien</p>
+                            <h5 class="fw-bold mb-1">BAC PRO SN (ARED)</h5>
+                            <p class="font-mono small mb-2" style="color:var(--accent);">2025 - Mention Bien</p>
                             <p class="small mb-0" style="color:var(--muted);">Systèmes Numériques, Audiovisuel, Réseaux</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="card-glass text-center">
+                        <div class="bento-card">
                             <div class="diploma-icon"><i class="fas fa-certificate"></i></div>
-                            <h5 class="mt-3">SST</h5>
-                            <p class="small fw-bold" style="color:var(--accent-bright);">2023 - Lycée Poutrain</p>
+                            <h5 class="fw-bold mb-1">SST</h5>
+                            <p class="font-mono small mb-2" style="color:var(--accent);">2023 - Lycée Poutrain</p>
                             <p class="small mb-0" style="color:var(--muted);">Sauveteur Secouriste du Travail</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="card-glass text-center">
+                        <div class="bento-card">
                             <div class="diploma-icon"><i class="fas fa-bolt"></i></div>
-                            <h5 class="mt-3">Habilitation B1</h5>
-                            <p class="small fw-bold" style="color:var(--accent-bright);">2023 - Lycée Poutrain</p>
+                            <h5 class="fw-bold mb-1">Habilitation B1</h5>
+                            <p class="font-mono small mb-2" style="color:var(--accent);">2023 - Lycée Poutrain</p>
                             <p class="small mb-0" style="color:var(--muted);">Travaux d'ordre électrique</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="card-glass text-center">
+                        <div class="bento-card">
                             <div class="diploma-icon"><i class="fas fa-school"></i></div>
-                            <h5 class="mt-3">Brevet des Collèges</h5>
-                            <p class="small fw-bold" style="color:var(--accent-bright);">2022</p>
+                            <h5 class="fw-bold mb-1">Brevet des Collèges</h5>
+                            <p class="font-mono small mb-2" style="color:var(--accent);">2022</p>
                             <p class="small mb-0" style="color:var(--muted);">Collège de Saint Bonnet</p>
                         </div>
                     </div>
@@ -728,61 +879,70 @@
             </div>
         </section>
 
+        <!-- COMPÉTENCES -->
         <section id="skills" class="reveal">
             <div class="container">
-                <h2 class="section-title">Compétences</h2>
-                <div class="row g-5">
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between fw-bold"><span>Application des procédures</span><span style="color:var(--accent-bright);">90%</span></div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between fw-bold"><span>Adaptation</span><span style="color:var(--accent-bright);">85%</span></div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between fw-bold"><span>Organisation</span><span style="color:var(--accent-bright);">80%</span></div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between fw-bold"><span>Autonomie</span><span style="color:var(--accent-bright);">95%</span></div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
-                        </div>
-                    </div>
+                <div class="section-header">
+                    <span class="section-kicker">// 03. Atouts</span>
+                    <h2 class="section-title">Compétences</h2>
                 </div>
-
-                <div class="row mt-5 justify-content-center g-4">
-                    <div class="col-md-5 text-center">
-                        <div class="card-glass h-100">
-                            <i class="fas fa-laptop-code fa-3x mb-3" style="color:var(--accent-bright);"></i>
-                            <h4>Informatique</h4>
-                            <p class="mb-0" style="color:var(--muted);">Passionné par les réseaux et la cybersécurité</p>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="bento-card">
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between fw-semibold"><span>Application des procédures</span><span class="font-mono" style="color:var(--accent);">90%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between fw-semibold"><span>Adaptation</span><span class="font-mono" style="color:var(--accent);">85%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between fw-semibold"><span>Organisation</span><span class="font-mono" style="color:var(--accent);">80%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between fw-semibold"><span>Autonomie</span><span class="font-mono" style="color:var(--accent);">95%</span></div>
+                                <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-5 text-center">
-                        <div class="card-glass h-100">
-                            <i class="fas fa-running fa-3x mb-3" style="color:var(--accent-bright);"></i>
-                            <h4>Sport</h4>
-                            <p class="mb-0" style="color:var(--muted);">Activités physiques régulières pour maintenir la forme</p>
+                    <div class="col-lg-4">
+                        <div class="d-flex flex-column gap-4 h-100">
+                            <div class="bento-card flex-fill d-flex align-items-center gap-3 p-4">
+                                <div class="diploma-icon mb-0 flex-shrink-0"><i class="fas fa-laptop-code"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Informatique</h5>
+                                    <p class="small mb-0" style="color:var(--muted);">Passionné par les réseaux et la cybersécurité</p>
+                                </div>
+                            </div>
+                            <div class="bento-card flex-fill d-flex align-items-center gap-3 p-4">
+                                <div class="diploma-icon mb-0 flex-shrink-0"><i class="fas fa-running"></i></div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Sport</h5>
+                                    <p class="small mb-0" style="color:var(--muted);">Activités physiques régulières pour maintenir la forme</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- PROJETS -->
         <section id="projects" class="reveal">
             <div class="container">
-                <h2 class="section-title">Projets Réalisés</h2>
+                <div class="section-header">
+                    <span class="section-kicker">// 04. Réalisations</span>
+                    <h2 class="section-title">Projets Réalisés</h2>
+                </div>
                 <div class="row justify-content-center">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card-glass p-0 overflow-hidden h-100">
-                            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1159&q=80" alt="Film Les Éclaireurs" class="img-fluid" style="height:200px; width:100%; object-fit:cover;">
+                    <div class="col-md-7 col-lg-5">
+                        <div class="bento-card p-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1159&q=80" alt="Film Les Éclaireurs" class="img-fluid" style="height:220px; width:100%; object-fit:cover; border-bottom:1px solid var(--border);">
                             <div class="p-4">
-                                <h4>Film "Les Éclaireurs"</h4>
-                                <p class="small" style="color:var(--muted);">Conception du film sur la Résistance Haut-Alpine avec le Lycée Poutrain.</p>
+                                <h4 class="fw-bold">Film "Les Éclaireurs"</h4>
+                                <p class="small mb-4" style="color:var(--muted);">Conception du film sur la Résistance Haut-Alpine avec le Lycée Poutrain.</p>
                                 <button class="btn btn-outline-modern btn-sm w-100" data-bs-toggle="modal" data-bs-target="#projectModal4">En savoir plus</button>
                             </div>
                         </div>
@@ -791,63 +951,83 @@
             </div>
         </section>
 
+        <!-- EXPÉRIENCE -->
         <section id="experience" class="reveal">
             <div class="container">
-                <h2 class="section-title">Parcours Professionnel</h2>
+                <div class="section-header">
+                    <span class="section-kicker">// 05. Expérience</span>
+                    <h2 class="section-title">Parcours Professionnel</h2>
+                </div>
                 <div class="timeline">
-                    <div class="timeline-item left">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>Intermarché La Fare</h4>
-                            <span class="badge bg-primary rounded-pill mb-2">Juillet - Août 2025</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Mise en rayon</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">Intermarché La Fare</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Mise en rayon</p>
+                            </div>
+                            <span class="date-pill">Juillet - Août 2025</span>
                         </div>
                     </div>
-                    <div class="timeline-item right">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>Lycée Saint Joseph - Gap</h4>
-                            <span class="badge bg-primary rounded-pill mb-2">Décembre 2024</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Création de VLANs sur Switch (Tagged-Untagged)</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">Lycée Saint Joseph - Gap</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Création de VLANs sur Switch (Tagged-Untagged)</p>
+                            </div>
+                            <span class="date-pill">Décembre 2024</span>
                         </div>
                     </div>
-                    <div class="timeline-item left">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>ACI - Gap</h4>
-                            <span class="badge bg-primary rounded-pill mb-2">Sept - Oct 2024</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Préparation de poste (PC), Réseau Téléphonie</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">ACI - Gap</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Préparation de poste (PC), Réseau Téléphonie</p>
+                            </div>
+                            <span class="date-pill">Sept - Oct 2024</span>
                         </div>
                     </div>
-                    <div class="timeline-item right">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>ACI - Gap</h4>
-                            <span class="badge bg-primary rounded-pill mb-2">Juin - Juil 2024</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Maintenance informatique, Réseau, Téléphonie, Dépannage</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">ACI - Gap</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Maintenance informatique, Réseau, Téléphonie, Dépannage</p>
+                            </div>
+                            <span class="date-pill">Juin - Juil 2024</span>
                         </div>
                     </div>
-                    <div class="timeline-item left">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>Sun Valley Systems</h4>
-                            <span class="badge bg-primary rounded-pill mb-2">2023</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Maintenance informatique, Soudure sur composant</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">Sun Valley Systems</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Maintenance informatique, Soudure sur composant</p>
+                            </div>
+                            <span class="date-pill">2023</span>
                         </div>
                     </div>
-                    <div class="timeline-item right">
+                    <div class="timeline-item">
                         <div class="timeline-content">
-                            <h4>In Store Solutions</h4>
-                            <span class="badge bg-secondary rounded-pill mb-2">Stage 3ème</span>
-                            <p class="mb-0" style="color:#cbd5e1;">Stage d'observation: Programmation</p>
+                            <div>
+                                <h5 class="fw-bold mb-1">In Store Solutions</h5>
+                                <p class="mb-0 small" style="color:var(--text-secondary);">Stage d'observation: Programmation</p>
+                            </div>
+                            <span class="date-pill">Stage 3ème</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- COMPTES RENDUS -->
         <section id="compte-rendu" class="reveal">
             <div class="container">
-                <h2 class="section-title">Comptes Rendus</h2>
+                <div class="section-header">
+                    <span class="section-kicker">// 06. Documentation</span>
+                    <h2 class="section-title">Comptes Rendus</h2>
+                </div>
 
                 <div class="text-center mb-5">
                     <button id="downloadAllPdfs" class="btn btn-modern">
-                        <i class="fas fa-file-archive me-2"></i>Télécharger tous les PDFs (ZIP)
+                        <i class="fas fa-file-archive"></i>Télécharger tous les PDFs (ZIP)
                     </button>
                 </div>
 
@@ -855,13 +1035,13 @@
 
                 <div class="mb-5">
                     <div class="teacher-section">
-                        <div class="teacher-header" onclick="toggleDocuments('s1-beauvallet')">
+                        <div class="teacher-header" onclick="toggleDocuments('s1-beauvallet', this)">
                             <div class="teacher-avatar"><i class="fas fa-code"></i></div>
                             <div class="flex-grow-1">
-                                <h4 class="mb-0">Mme Beauvallet</h4>
-                                <p class="mb-0" style="color:var(--muted);">Programmation & Développement</p>
+                                <h4 class="mb-0 fs-5">Mme Beauvallet</h4>
+                                <p class="mb-0 small" style="color:var(--muted);">Programmation & Développement</p>
                             </div>
-                            <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                            <i class="fas fa-chevron-down teacher-chevron"></i>
                         </div>
                         <div id="s1-beauvallet" class="documents-container">
                             <div class="row g-4">
@@ -1146,13 +1326,13 @@
                     </div>
 
                     <div class="teacher-section">
-                        <div class="teacher-header" onclick="toggleDocuments('s1-sotoca')">
+                        <div class="teacher-header" onclick="toggleDocuments('s1-sotoca', this)">
                             <div class="teacher-avatar"><i class="fas fa-network-wired"></i></div>
                             <div class="flex-grow-1">
-                                <h4 class="mb-0">M. Sotoca</h4>
-                                <p class="mb-0" style="color:var(--muted);">Réseaux & Infrastructure</p>
+                                <h4 class="mb-0 fs-5">M. Sotoca</h4>
+                                <p class="mb-0 small" style="color:var(--muted);">Réseaux & Infrastructure</p>
                             </div>
-                            <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                            <i class="fas fa-chevron-down teacher-chevron"></i>
                         </div>
                         <div id="s1-sotoca" class="documents-container">
                             <div class="row g-4">
@@ -1227,13 +1407,13 @@
 
                 <h3 class="semester-title">Semestre 2</h3>
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-b1-beauvallet')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-b1-beauvallet', this)">
                         <div class="teacher-avatar"><i class="fas fa-code"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 1 - Mme Beauvallet</h4>
-                            <p class="mb-0" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
+                            <h4 class="mb-0 fs-5">Bloc 1 - Mme Beauvallet</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-b1-beauvallet" class="documents-container">
                         <div class="row g-4">
@@ -1358,13 +1538,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-b3-beauvallet')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-b3-beauvallet', this)">
                         <div class="teacher-avatar"><i class="fas fa-shield-alt"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 3 - Mme Beauvallet</h4>
-                            <p class="mb-0" style="color:var(--muted);">Cybersécurité</p>
+                            <h4 class="mb-0 fs-5">Bloc 3 - Mme Beauvallet</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Cybersécurité</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-b3-beauvallet" class="documents-container">
                         <div class="row g-4">
@@ -1413,13 +1593,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-b1-sotoca')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-b1-sotoca', this)">
                         <div class="teacher-avatar"><i class="fas fa-server"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 1 - M. Sotoca</h4>
-                            <p class="mb-0" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
+                            <h4 class="mb-0 fs-5">Bloc 1 - M. Sotoca</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-b1-sotoca" class="documents-container">
                         <div class="row g-4">
@@ -1465,13 +1645,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-b3-sotoca')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-b3-sotoca', this)">
                         <div class="teacher-avatar"><i class="fas fa-lock"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 3 - M. Sotoca</h4>
-                            <p class="mb-0" style="color:var(--muted);">Cybersécurité des infrastructures</p>
+                            <h4 class="mb-0 fs-5">Bloc 3 - M. Sotoca</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Cybersécurité des infrastructures</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-b3-sotoca" class="documents-container">
                         <div class="row g-4">
@@ -1490,13 +1670,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-atelier')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-atelier', this)">
                         <div class="teacher-avatar"><i class="fas fa-users-cog"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Atelier de Professionnalisation</h4>
-                            <p class="mb-0" style="color:var(--muted);">Projets et travaux pratiques transversaux</p>
+                            <h4 class="mb-0 fs-5">Atelier de Professionnalisation</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Projets et travaux pratiques transversaux</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-atelier" class="documents-container">
                         <div class="row g-4">
@@ -1567,13 +1747,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-pcc')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-pcc', this)">
                         <div class="teacher-avatar"><i class="fas fa-certificate"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">PCC</h4>
-                            <p class="mb-0" style="color:var(--muted);">Parcours de certifications</p>
+                            <h4 class="mb-0 fs-5">PCC</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Parcours de certifications</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-pcc" class="documents-container">
                         <div class="row g-4">
@@ -1591,13 +1771,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s2-sisr')">
+                    <div class="teacher-header" onclick="toggleDocuments('s2-sisr', this)">
                         <div class="teacher-avatar"><i class="fas fa-server"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Option SISR</h4>
-                            <p class="mb-0" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
+                            <h4 class="mb-0 fs-5">Option SISR</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s2-sisr" class="documents-container">
                         <div class="row g-4">
@@ -1700,13 +1880,13 @@
                 <h3 class="semester-title">Semestre 3 (2ème année)</h3>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-b1-beauvallet')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-b1-beauvallet', this)">
                         <div class="teacher-avatar"><i class="fas fa-code"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 1 - Mme Beauvallet</h4>
-                            <p class="mb-0" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
+                            <h4 class="mb-0 fs-5">Bloc 1 - Mme Beauvallet</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-b1-beauvallet" class="documents-container">
                         <div class="row g-4">
@@ -1747,20 +1927,20 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-b3-beauvallet')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-b3-beauvallet', this)">
                         <div class="teacher-avatar"><i class="fas fa-shield-alt"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 3 - Mme Beauvallet</h4>
-                            <p class="mb-0" style="color:var(--muted);">Cybersécurité</p>
+                            <h4 class="mb-0 fs-5">Bloc 3 - Mme Beauvallet</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Cybersécurité</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-b3-beauvallet" class="documents-container">
                         <div class="row g-4">
                             <div class="col-md-6 col-lg-4">
                                 <div class="document-card">
                                     <div class="document-img-container">
-                                        <i class="fas fa-file-alt fa-4x" style="color:var(--muted);"></i>
+                                        <i class="fas fa-file-alt fa-3x" style="color:var(--muted);"></i>
                                     </div>
                                     <div class="document-content">
                                         <h6>Titre du TP - À venir</h6>
@@ -1774,13 +1954,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-b1-sotoca')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-b1-sotoca', this)">
                         <div class="teacher-avatar"><i class="fas fa-server"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 1 - M. Sotoca</h4>
-                            <p class="mb-0" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
+                            <h4 class="mb-0 fs-5">Bloc 1 - M. Sotoca</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Support et mise à disposition de services informatiques</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-b1-sotoca" class="documents-container">
                         <div class="row g-4">
@@ -1879,13 +2059,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-b3-sotoca')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-b3-sotoca', this)">
                         <div class="teacher-avatar"><i class="fas fa-lock"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Bloc 3 - M. Sotoca</h4>
-                            <p class="mb-0" style="color:var(--muted);">Cybersécurité des infrastructures</p>
+                            <h4 class="mb-0 fs-5">Bloc 3 - M. Sotoca</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Cybersécurité des infrastructures</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-b3-sotoca" class="documents-container">
                         <div class="row g-4">
@@ -1936,13 +2116,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-atelier')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-atelier', this)">
                         <div class="teacher-avatar"><i class="fas fa-users-cog"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Atelier de Professionnalisation</h4>
-                            <p class="mb-0" style="color:var(--muted);">Projets et travaux pratiques transversaux</p>
+                            <h4 class="mb-0 fs-5">Atelier de Professionnalisation</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Projets et travaux pratiques transversaux</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-atelier" class="documents-container">
                         <div class="row g-4">
@@ -1981,13 +2161,13 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-pcc')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-pcc', this)">
                         <div class="teacher-avatar"><i class="fas fa-certificate"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">PCC</h4>
-                            <p class="mb-0" style="color:var(--muted);">Parcours de certifications</p>
+                            <h4 class="mb-0 fs-5">PCC</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Parcours de certifications</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
                     <div id="s3-pcc" class="documents-container">
                         <div class="row g-4">
@@ -2067,15 +2247,14 @@
                 </div>
 
                 <div class="teacher-section">
-                    <div class="teacher-header" onclick="toggleDocuments('s3-sisr')">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-sisr', this)">
                         <div class="teacher-avatar"><i class="fas fa-server"></i></div>
                         <div class="flex-grow-1">
-                            <h4 class="mb-0">Option SISR</h4>
-                            <p class="mb-0" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
+                            <h4 class="mb-0 fs-5">Option SISR</h4>
+                            <p class="mb-0 small" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
                         </div>
-                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                        <i class="fas fa-chevron-down teacher-chevron"></i>
                     </div>
-
                     <div id="s3-sisr" class="documents-container">
                         <div class="row g-4">
                             <div class="col-md-6 col-lg-4">
@@ -2194,74 +2373,68 @@
             </div>
         </section>
 
+        <!-- VEILLE -->
         <section id="veille-technologique" class="reveal">
             <div class="container">
-                <h2 class="section-title">Veille Technologique</h2>
+                <div class="section-header">
+                    <span class="section-kicker">// 07. Surveillance</span>
+                    <h2 class="section-title">Veille Technologique</h2>
+                </div>
 
                 <div class="text-center mb-5 pb-2">
-                    <span class="badge bg-primary rounded-pill px-4 py-2 mb-3 fs-6">
+                    <span class="date-pill mb-3 d-inline-block">
                         <i class="fas fa-calendar-check me-2"></i>Septembre 2025 → 18 Décembre 2026
                     </span>
                     <h3 class="fw-bold mb-3 display-6">L'Intelligence Artificielle</h3>
-                    <p class="mx-auto mb-0" style="max-width: 760px; color:var(--muted); font-size: 1.05rem;">
+                    <p class="mx-auto mb-0" style="max-width: 740px; color:var(--muted); font-size: 1.05rem;">
                         Un suivi hebdomadaire, classé du <strong class="text-white">plus récent au plus ancien</strong>, pour analyser l'évolution de l'IA et son impact concret sur les infrastructures systèmes, réseaux et la cybersécurité (SISR).
                     </p>
                 </div>
 
                 <div class="mb-5 pb-3">
-                    <h4 class="fw-bold mb-2 text-center" style="color:var(--accent-bright);">
+                    <h4 class="fw-bold mb-2 text-center" style="color:var(--accent);">
                         <i class="fas fa-tools me-2"></i>Mes 5 Outils de Veille (Simples & Efficaces)
                     </h4>
                     <p class="text-center small mb-4" style="color:var(--muted);">Cliquez sur un outil pour afficher la capture d'écran de mon paramétrage</p>
                     <div class="row g-3 justify-content-center">
                         <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('alertes')">
-                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
-                                    <i class="fas fa-bell"></i>
-                                </div>
+                            <div class="bento-card text-center p-4 h-100" role="button" onclick="openOutilModal('alertes')">
+                                <div class="diploma-icon mx-auto mb-3"><i class="fas fa-bell"></i></div>
                                 <h6 class="fw-bold mb-2">1. Google Alertes</h6>
                                 <p class="small mb-2" style="color:var(--muted);">Un mot-clé saisi = les actus arrivent directement par e-mail.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                                <span class="font-mono small" style="color:var(--accent);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('feedly')">
-                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
-                                    <i class="fas fa-rss"></i>
-                                </div>
+                            <div class="bento-card text-center p-4 h-100" role="button" onclick="openOutilModal('feedly')">
+                                <div class="diploma-icon mx-auto mb-3"><i class="fas fa-rss"></i></div>
                                 <h6 class="fw-bold mb-2">2. Feedly</h6>
                                 <p class="small mb-2" style="color:var(--muted);">Regroupe tous mes sites tech fiables au même endroit.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                                <span class="font-mono small" style="color:var(--accent);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('youtube')">
-                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
-                                    <i class="fab fa-youtube"></i>
-                                </div>
+                            <div class="bento-card text-center p-4 h-100" role="button" onclick="openOutilModal('youtube')">
+                                <div class="diploma-icon mx-auto mb-3"><i class="fab fa-youtube"></i></div>
                                 <h6 class="fw-bold mb-2">3. YouTube</h6>
                                 <p class="small mb-2" style="color:var(--muted);">Des vidéos courtes pour comprendre visuellement les nouveautés.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                                <span class="font-mono small" style="color:var(--accent);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('x')">
-                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
-                                    <i class="fab fa-x-twitter"></i>
-                                </div>
+                            <div class="bento-card text-center p-4 h-100" role="button" onclick="openOutilModal('x')">
+                                <div class="diploma-icon mx-auto mb-3"><i class="fab fa-x-twitter"></i></div>
                                 <h6 class="fw-bold mb-2">4. X (Twitter)</h6>
                                 <p class="small mb-2" style="color:var(--muted);">Suivre les comptes officiels (ANSSI, Mistral, OpenAI) en direct.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                                <span class="font-mono small" style="color:var(--accent);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg">
-                            <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('ia')">
-                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
-                                    <i class="fas fa-robot"></i>
-                                </div>
+                            <div class="bento-card text-center p-4 h-100" role="button" onclick="openOutilModal('ia')">
+                                <div class="diploma-icon mx-auto mb-3"><i class="fas fa-robot"></i></div>
                                 <h6 class="fw-bold mb-2">5. ChatGPT / Gemini</h6>
                                 <p class="small mb-2" style="color:var(--muted);">Résume un article technique long en quelques points simples.</p>
-                                <span class="small fw-semibold" style="color:var(--accent-bright);"><i class="fas fa-image me-1"></i>Voir capture</span>
+                                <span class="font-mono small" style="color:var(--accent);"><i class="fas fa-image me-1"></i>Voir capture</span>
                             </div>
                         </div>
                     </div>
@@ -2269,34 +2442,34 @@
 
                 <div class="row g-3 align-items-center mb-5">
                     <div class="col-lg-8">
-                        <div class="input-group">
-                            <span class="input-group-text border-0 px-3" style="background: var(--bg-card); color: var(--accent-bright); border: 1px solid var(--border-subtle) !important; border-right: none !important; border-radius: 10px 0 0 10px;">
+                        <div class="input-group search-shell">
+                            <span class="input-group-text bg-transparent border-0 px-4" style="color: var(--accent);">
                                 <i class="fas fa-search"></i>
                             </span>
-                            <input type="text" id="veilleSearch" class="form-control border-0 text-white shadow-none py-3"
-                                   style="background: var(--bg-card); border: 1px solid var(--border-subtle) !important; border-left: none !important; border-radius: 0 10px 10px 0;"
+                            <input type="text" id="veilleSearch" class="form-control bg-transparent border-0 text-white shadow-none py-3"
                                    placeholder="Rechercher un sujet, une date ou une source (ex: ANSSI, MCP, DeepSeek, AD)...">
                         </div>
                     </div>
                     <div class="col-lg-4 text-lg-end text-center">
-                        <div class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill" style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--border-accent);">
-                            <i class="fas fa-layer-group" style="color:var(--accent-bright);"></i>
-                            <span class="small"><strong id="veilleCount" class="text-white fs-6">0</strong> actualités (du + récent au + ancien)</span>
-                        </div>
+                        <span class="date-pill py-2 px-4 d-inline-flex align-items-center gap-2">
+                            <i class="fas fa-layer-group"></i>
+                            <span><strong id="veilleCount" class="text-white">0</strong> actualités (du + récent au + ancien)</span>
+                        </span>
                     </div>
                 </div>
 
                 <div id="veilleFeed" class="mx-auto mb-5" style="max-width: 960px;"></div>
 
                 <div class="alert-synth mx-auto" style="max-width: 960px;">
-                    <h5 class="fw-bold mb-2" style="color:var(--accent-bright);"><i class="fas fa-lightbulb me-2"></i>Synthèse de Veille (Septembre 2025 – Décembre 2026)</h5>
-                    <p class="mb-0" style="color: #cbd5e1;">
+                    <h5 class="fw-bold mb-2" style="color:var(--accent);"><i class="fas fa-lightbulb me-2"></i>Synthèse de Veille (Septembre 2025 – Décembre 2026)</h5>
+                    <p class="mb-0" style="color: var(--text-secondary);">
                         En suivant l'actualité une fois par semaine depuis septembre 2025, on observe une transition nette : fin <strong>2025</strong>, l'IA s'est démocratisée en <em>local et open-source</em> avec des modèles de raisonnement puissants, puis en <strong>2026</strong>, elle est devenue <em>autonome</em> dans la gestion des systèmes et réseaux. Pour un futur administrateur SISR, le défi n'est plus seulement d'utiliser l'IA, mais de <strong>sécuriser ses accès</strong>, de <strong>protéger les données internes</strong> et de <strong>défendre le SI</strong> contre des cyberattaques également automatisées par l'IA.
                     </p>
                 </div>
             </div>
         </section>
 
+        <!-- FOOTER -->
         <footer id="contact">
             <div class="container text-center">
                 <h3 class="fw-bold mb-4">Romain Jacquet</h3>
@@ -2305,23 +2478,24 @@
                     <a href="https://www.instagram.com/romain_jqt?igsh=ODU0bHZnNTZm&utm_source=qr" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
                     <a href="mailto:romain.jacquet1412@orange.fr" class="social-icon-btn"><i class="fas fa-envelope"></i></a>
                 </div>
-                <p class="mb-0" style="color:var(--muted);">&copy; 2025 Romain Jacquet. Tous droits réservés.</p>
+                <p class="font-mono small mb-0" style="color:var(--muted);">&copy; 2025 Romain Jacquet. Tous droits réservés.</p>
             </div>
         </footer>
     </div>
 
+    <!-- MODAL PROJET -->
     <div class="modal fade" id="projectModal4" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content rounded-4 overflow-hidden">
-                <div class="modal-header border-0 p-4" style="border-bottom: 1px solid var(--border-subtle) !important;">
+                <div class="modal-header border-0 p-4" style="border-bottom: 1px solid var(--border) !important;">
                     <h5 class="modal-title fw-bold">Film "Les Éclaireurs"</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
                     <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1159&q=80" class="img-fluid rounded-4 mb-4" alt="Film">
-                    <p style="color:#cbd5e1;">Participation à la conception du film sur la Resistance Haut-Alpine avec le Lycée Poutrain.</p>
+                    <p style="color:var(--text-secondary);">Participation à la conception du film sur la Resistance Haut-Alpine avec le Lycée Poutrain.</p>
                     <h6>Mes missions :</h6>
-                    <ul style="color:#cbd5e1;">
+                    <ul style="color:var(--text-secondary);">
                         <li>Conception et réalisation</li>
                         <li>Travail d'équipe</li>
                         <li>Techniques audiovisuelles</li>
@@ -2331,16 +2505,17 @@
         </div>
     </div>
 
+    <!-- MODAL OUTILS VEILLE -->
     <div class="modal fade" id="outilModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content rounded-4 overflow-hidden">
-                <div class="modal-header border-0 p-4" style="border-bottom: 1px solid var(--border-subtle) !important;">
+                <div class="modal-header border-0 p-4" style="border-bottom: 1px solid var(--border) !important;">
                     <h5 class="modal-title fw-bold" id="outilModalTitle">Paramétrage</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
                 </div>
                 <div class="modal-body p-4 text-center">
                     <img id="outilModalImg" src="" alt="Capture d'écran paramétrage" class="img-fluid rounded-3 mb-3 border border-secondary border-opacity-25">
-                    <p id="outilModalDesc" class="mb-0 small" style="color:#cbd5e1;"></p>
+                    <p id="outilModalDesc" class="mb-0 small" style="color:var(--text-secondary);"></p>
                 </div>
             </div>
         </div>
@@ -2354,7 +2529,7 @@
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) {
+                if (elementTop < windowHeight - 90) {
                     reveals[i].classList.add("active");
                 }
             }
@@ -2373,13 +2548,15 @@
         });
 
         // Toggle Documents
-        function toggleDocuments(id) {
+        function toggleDocuments(id, headerEl) {
             const el = document.getElementById(id);
             if (el.style.display === 'block') {
                 el.style.display = 'none';
+                if (headerEl) headerEl.classList.remove('open');
             } else {
                 el.style.display = 'block';
-                el.style.animation = 'fadeInUp 0.4s ease';
+                el.style.animation = 'fadeInUp 0.35s ease';
+                if (headerEl) headerEl.classList.add('open');
             }
         }
 
@@ -2553,7 +2730,7 @@
                 countEl.textContent = filtered.length;
 
                 if (filtered.length === 0) {
-                    feedEl.innerHTML = `<div class="card-glass text-center py-5" style="color:var(--muted);">Aucun résultat pour « ${searchInput.value} ».</div>`;
+                    feedEl.innerHTML = `<div class="bento-card text-center py-5" style="color:var(--muted);">Aucun résultat pour « ${searchInput.value} ».</div>`;
                     return;
                 }
 
@@ -2565,33 +2742,33 @@
                         lastYear = item.year;
                         html += `
                             <div class="d-flex align-items-center gap-3 my-4 pt-2">
-                                <span class="badge bg-primary rounded-pill px-4 py-2 fs-6">${item.year}</span>
-                                <div style="flex-grow:1; height:1px; background: linear-gradient(90deg, var(--border-accent), transparent);"></div>
+                                <span class="date-pill px-4 py-2 fs-6">${item.year}</span>
+                                <div style="flex-grow:1; height:1px; background: linear-gradient(90deg, var(--border-strong), transparent);"></div>
                             </div>
                         `;
                     }
 
                     html += `
-                        <div class="card-glass p-4 mb-3">
+                        <div class="bento-card p-4 mb-3">
                             <div class="row align-items-center g-3">
                                 <div class="col-md-3 col-lg-2 text-md-center">
-                                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.12); color: var(--accent-bright); border: 1px solid rgba(59, 130, 246, 0.3);">
+                                    <span class="date-pill d-inline-block">
                                         ${item.dateLabel}
                                     </span>
                                 </div>
                                 <div class="col-md-9 col-lg-10">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                                        <h5 class="fw-bold mb-0 text-white">
-                                            <i class="fas ${item.icon} me-2" style="color:var(--accent-bright);"></i>${item.titre}
+                                        <h5 class="fw-bold mb-0 text-white fs-6">
+                                            <i class="fas ${item.icon} me-2" style="color:var(--accent);"></i>${item.titre}
                                         </h5>
                                         <a href="${item.url}" target="_blank" rel="noopener noreferrer"
-                                           class="small px-3 py-1 rounded-pill text-decoration-none"
-                                           style="background: rgba(59, 130, 246, 0.1); color: var(--accent-bright); border: 1px solid rgba(59, 130, 246, 0.3);">
-                                            ${item.source} <i class="fas fa-external-link-alt ms-1" style="font-size:0.75rem;"></i>
+                                           class="font-mono small px-3 py-1 rounded-pill text-decoration-none"
+                                           style="background: rgba(56, 189, 248, 0.08); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.25);">
+                                            ${item.source} <i class="fas fa-external-link-alt ms-1" style="font-size:0.7rem;"></i>
                                         </a>
                                     </div>
-                                    <p class="mb-0 small" style="color: #cbd5e1; line-height: 1.65;">
-                                        <strong style="color:var(--accent-bright);">Impact SISR :</strong> ${item.impact}
+                                    <p class="mb-0 small" style="color: var(--text-secondary); line-height: 1.65;">
+                                        <strong style="color:var(--accent);">Impact SISR :</strong> ${item.impact}
                                     </p>
                                 </div>
                             </div>
