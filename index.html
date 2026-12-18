@@ -7,25 +7,25 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
     <style>
         :root {
-            --bg: #000000;
-            --text: #f7f7f8;
-            --muted: #8b8988;
-            --accent: #38bdf8;
-            --accent-bright: #7dd3fc;
-            --accent-deep: #0284c7;
-            --accent-grad: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-            --violet: #9312ff;
-            --violet-bright: #c084fc;
-            --glass: rgba(8, 13, 22, 0.84);
-            --border-accent: rgba(56, 189, 248, 0.42);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --shadow-soft: 0 12px 45px rgba(0, 0, 0, 0.72);
+            --bg: #090d14;
+            --bg-elevated: #0f1724;
+            --bg-card: rgba(15, 23, 36, 0.85);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-bright: #60a5fa;
+            --accent-deep: #2563eb;
+            --accent-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-accent: rgba(59, 130, 246, 0.45);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.5);
         }
 
         html {
@@ -40,175 +40,30 @@
             line-height: 1.7;
         }
 
-        @media (pointer: fine) {
-            body, body * {
-                cursor: none !important;
-            }
-        }
-
         h1, h2, h3, h4, h5, h6, .navbar-brand, .section-title, .semester-title {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        /* --- Custom Cursor --- */
-        .fx-cursor-core {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 7px;
-            height: 7px;
-            margin: -3.5px 0 0 -3.5px;
-            border-radius: 50%;
-            background: #f3e8ff;
-            box-shadow: 0 0 12px #a020ff, 0 0 24px rgba(147, 18, 255, 0.8);
-            pointer-events: none;
-            z-index: 10002;
-            transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-        }
-
-        .fx-cursor-reticle {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 40px;
-            height: 40px;
-            margin: -20px 0 0 -20px;
-            pointer-events: none;
-            z-index: 10001;
-            transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                        height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                        margin 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 0.2s ease;
-        }
-
-        .fx-cursor-reticle svg {
-            width: 100%;
-            height: 100%;
-            animation: reticleSpin 9s linear infinite;
-        }
-
-        .fx-cursor-ring-circle {
-            fill: rgba(147, 18, 255, 0.06);
-            stroke: rgba(192, 132, 252, 0.78);
-            stroke-width: 1.25;
-            transition: stroke 0.22s ease, fill 0.22s ease;
-        }
-
-        .fx-cursor-tick {
-            stroke: rgba(233, 213, 255, 0.9);
-            stroke-width: 1.35;
-            stroke-linecap: round;
-        }
-
-        body.fx-cursor-hover .fx-cursor-core {
-            transform: scale(1.45);
-            background: #ffffff;
-            box-shadow: 0 0 16px #e879f9, 0 0 30px rgba(160, 32, 255, 0.95);
-        }
-
-        body.fx-cursor-hover .fx-cursor-reticle {
-            width: 56px;
-            height: 56px;
-            margin: -28px 0 0 -28px;
-        }
-
-        body.fx-cursor-hover .fx-cursor-ring-circle {
-            fill: rgba(147, 18, 255, 0.18);
-            stroke: #c084fc;
-            stroke-width: 1.65;
-        }
-
-        body.fx-cursor-down .fx-cursor-core {
-            transform: scale(0.75);
-        }
-
-        body.fx-cursor-down .fx-cursor-reticle {
-            width: 30px;
-            height: 30px;
-            margin: -15px 0 0 -15px;
-        }
-
-        .fx-click-ripple {
-            position: fixed;
-            width: 12px;
-            height: 12px;
-            margin: -6px 0 0 -6px;
-            border-radius: 50%;
-            border: 1.5px solid #c084fc;
-            box-shadow: 0 0 18px rgba(160, 32, 255, 0.85);
-            pointer-events: none;
-            z-index: 10000;
-            animation: rippleExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes reticleSpin {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes rippleExpand {
-            0% {
-                opacity: 0.95;
-                transform: scale(0.6);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(3.4);
-            }
-        }
-
-        @media (pointer: coarse), (max-width: 768px) {
-            .fx-cursor-core, .fx-cursor-reticle, .fx-click-ripple {
-                display: none !important;
-            }
-        }
-
-        /* --- Sky, Stars & Violet Planet Rim --- */
+        /* --- Arrière-plan sobre & professionnel (Grille technique + Halo subtil) --- */
         .sky-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            background: #000;
-            overflow: hidden;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 65%),
+                radial-gradient(ellipse 60% 40% at 85% 20%, rgba(30, 64, 175, 0.08), transparent 60%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
         }
 
-        #starCanvas {
+        .sky-backdrop::after {
+            content: '';
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        .planet-rim-wrap {
-            position: absolute;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-        }
-
-        #planetFallbackCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        #planetVideo {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            mix-blend-mode: screen;
-            filter: hue-rotate(0deg) saturate(1.25) brightness(1.02);
-            opacity: 0;
-            transition: opacity 0.8s ease;
-        }
-
-        #planetVideo.ready {
-            opacity: 1;
+            background: radial-gradient(circle at 50% 50%, transparent 45%, var(--bg) 100%);
         }
 
         .page-content {
@@ -216,11 +71,11 @@
             z-index: 2;
         }
 
-        /* --- Animations --- */
+        /* --- Animations subtiles --- */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal.active {
@@ -228,14 +83,8 @@
             transform: translateY(0);
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0px); }
-        }
-
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -248,68 +97,60 @@
                 opacity: 1 !important;
                 transform: none !important;
             }
-            #planetVideo {
-                display: none !important;
-            }
         }
 
         /* --- Navbar --- */
         .navbar {
-            background: rgba(5, 9, 16, 0.82) !important;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            padding: 15px 0;
+            background: rgba(9, 13, 20, 0.88) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 14px 0;
             border-bottom: 1px solid var(--border-subtle);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .navbar-brand {
             font-weight: 800;
-            background: linear-gradient(95deg, #bae6fd 0%, #38bdf8 55%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.45rem;
+            color: var(--text) !important;
+            font-size: 1.3rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
+            letter-spacing: -0.02em;
         }
 
         .brand-bolt {
             width: 34px;
             height: 34px;
-            border-radius: 10px;
-            background: rgba(56, 189, 248, 0.15);
-            border: 1px solid rgba(125, 211, 252, 0.48);
+            border-radius: 9px;
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.35);
             color: var(--accent-bright);
-            -webkit-text-fill-color: var(--accent-bright);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.42);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .navbar-brand:hover .brand-bolt {
-            transform: rotate(-10deg) scale(1.08);
-            box-shadow: 0 0 26px rgba(125, 211, 252, 0.72);
+            background: rgba(59, 130, 246, 0.22);
+            transform: scale(1.05);
         }
 
         .nav-link {
             color: var(--muted) !important;
             font-weight: 500;
-            font-size: 0.92rem;
-            padding: 8px 14px !important;
-            border-radius: 50px;
-            transition: all 0.22s ease;
-            margin: 0 1px;
+            font-size: 0.9rem;
+            padding: 8px 13px !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            margin: 0 2px;
         }
 
         .nav-link:hover, .nav-link.active {
             color: var(--text) !important;
-            background-color: rgba(56, 189, 248, 0.15);
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
-            transform: translateY(-1px);
+            background-color: rgba(148, 163, 184, 0.1);
         }
 
         /* --- Hero --- */
@@ -319,151 +160,142 @@
         }
 
         .hero-badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.14);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
             color: var(--accent-bright);
-            border: 1px solid rgba(125, 211, 252, 0.4);
+            border: 1px solid rgba(59, 130, 246, 0.3);
             border-radius: 999px;
             padding: 6px 16px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
         }
 
         .hero h1 {
-            font-size: 3.8rem;
+            font-size: 3.6rem;
             font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.08;
+            margin-bottom: 18px;
+            line-height: 1.1;
             letter-spacing: -0.03em;
             color: var(--text);
         }
 
         .accent-grad-text {
-            background: linear-gradient(95deg, #bae6fd 0%, #38bdf8 55%, #818cf8 100%);
+            background: linear-gradient(95deg, #f8fafc 0%, #93c5fd 60%, #3b82f6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-img {
-            width: 340px;
-            height: 340px;
+            width: 320px;
+            height: 320px;
             object-fit: cover;
-            border-radius: 40px;
-            border: 1px solid var(--border-accent);
-            box-shadow: 0 0 45px rgba(56, 189, 248, 0.25), 0 25px 60px rgba(0, 0, 0, 0.85);
-            animation: float 6s ease-in-out infinite;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            border-radius: 28px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
         .hero-img:hover {
-            border-color: var(--accent-bright);
-            box-shadow: 0 0 60px rgba(125, 211, 252, 0.45), 0 28px 65px rgba(0, 0, 0, 0.9);
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
         }
 
-        /* --- Buttons & Hover Animations --- */
+        /* --- Buttons --- */
         .btn-modern {
             background: var(--accent-grad);
             color: #ffffff;
-            border: none;
-            padding: 12px 32px;
-            border-radius: 50px;
-            font-weight: 700;
-            box-shadow: 0 6px 26px rgba(56, 189, 248, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 11px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         .btn-modern:hover {
-            transform: translateY(-3px) scale(1.03);
-            filter: brightness(1.12);
-            box-shadow: 0 12px 38px rgba(56, 189, 248, 0.65), 0 0 22px rgba(129, 140, 248, 0.45);
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
             color: #ffffff;
         }
 
         .btn-modern:active {
-            transform: translateY(0px) scale(0.98);
+            transform: translateY(0);
         }
 
         .btn-outline-modern {
-            border: 1px solid rgba(125, 211, 252, 0.48);
-            background: rgba(9, 16, 28, 0.78);
+            border: 1px solid var(--border-subtle);
+            background: rgba(15, 23, 36, 0.7);
             color: var(--text);
-            padding: 11px 28px;
-            border-radius: 50px;
+            padding: 11px 26px;
+            border-radius: 10px;
             font-weight: 600;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            transition: all 0.2s ease;
         }
 
         .btn-outline-modern:hover {
-            background: rgba(56, 189, 248, 0.16);
-            border-color: var(--accent-bright);
+            background: rgba(59, 130, 246, 0.12);
+            border-color: var(--border-accent);
             color: #ffffff;
-            box-shadow: 0 0 26px rgba(56, 189, 248, 0.36);
-            transform: translateY(-3px) scale(1.02);
+            transform: translateY(-2px);
         }
 
         .btn-outline-modern:active {
-            transform: translateY(0px) scale(0.98);
+            transform: translateY(0);
         }
 
         /* --- Cards Global --- */
         .card-glass {
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 22px;
-            padding: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 28px;
             border: 1px solid var(--border-subtle);
             box-shadow: var(--shadow-soft);
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
             height: 100%;
             color: var(--text);
             position: relative;
             overflow: hidden;
         }
 
-        .card-glass::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 12%;
-            right: 12%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.65), transparent);
-        }
-
         .card-glass:hover {
-            transform: translateY(-8px) scale(1.01);
+            transform: translateY(-5px);
             border-color: var(--border-accent);
-            box-shadow: 0 20px 55px rgba(56, 189, 248, 0.18), 0 25px 60px rgba(0, 0, 0, 0.85);
+            box-shadow: var(--shadow-hover);
         }
 
         /* --- Section Titles --- */
         .section-title {
             text-align: center;
             font-weight: 800;
-            font-size: 2.4rem;
-            margin-bottom: 65px;
+            font-size: 2.25rem;
+            margin-bottom: 58px;
             color: var(--text);
+            letter-spacing: -0.02em;
             position: relative;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 64px;
-            height: 4px;
-            background: var(--accent-grad);
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
-            margin: 15px auto 0;
+            width: 52px;
+            height: 3px;
+            background: var(--accent);
+            margin: 14px auto 0;
             border-radius: 10px;
         }
 
         .semester-title {
-            font-size: 1.75rem;
+            font-size: 1.55rem;
             font-weight: 700;
             color: var(--accent-bright);
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             margin-top: 20px;
             display: flex;
             align-items: center;
@@ -474,41 +306,40 @@
             content: '';
             flex-grow: 1;
             height: 1px;
-            background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), transparent);
+            background: linear-gradient(90deg, var(--border-accent), transparent);
         }
 
         section {
-            padding: 95px 0;
+            padding: 88px 0;
         }
 
         /* --- Diplomas --- */
         .diploma-icon {
-            font-size: 2.2rem;
+            font-size: 1.85rem;
             color: var(--accent-bright);
-            margin-bottom: 20px;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(125, 211, 252, 0.4);
-            width: 76px;
-            height: 76px;
+            margin-bottom: 18px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            width: 66px;
+            height: 66px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 20px;
+            border-radius: 14px;
             margin-left: auto;
             margin-right: auto;
-            box-shadow: 0 0 24px rgba(56, 189, 248, 0.24);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .card-glass:hover .diploma-icon {
-            transform: scale(1.08) rotate(3deg);
-            box-shadow: 0 0 32px rgba(125, 211, 252, 0.45);
+            transform: scale(1.06);
+            background: rgba(59, 130, 246, 0.16);
         }
 
         /* --- Skills --- */
         .skill-bar {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.08);
+            height: 8px;
+            background: rgba(148, 163, 184, 0.15);
             border-radius: 10px;
             overflow: hidden;
             margin-top: 10px;
@@ -517,10 +348,9 @@
         .skill-progress {
             height: 100%;
             background: var(--accent-grad);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
             border-radius: 10px;
             width: 0;
-            transition: width 1.4s ease-in-out;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* --- Experience Timeline --- */
@@ -533,13 +363,12 @@
         .timeline::after {
             content: '';
             position: absolute;
-            width: 3px;
-            background: linear-gradient(180deg, #38bdf8, rgba(56, 189, 248, 0.15));
+            width: 2px;
+            background: var(--border-subtle);
             top: 0;
             bottom: 0;
             left: 50%;
-            margin-left: -1.5px;
-            border-radius: 2px;
+            margin-left: -1px;
         }
 
         .timeline-item {
@@ -551,122 +380,114 @@
         .timeline-item::after {
             content: '';
             position: absolute;
-            width: 18px;
-            height: 18px;
-            right: -9px;
-            background-color: #050a14;
+            width: 14px;
+            height: 14px;
+            right: -7px;
+            background-color: var(--bg);
             border: 3px solid var(--accent-bright);
-            box-shadow: 0 0 14px rgba(125, 211, 252, 0.85);
             border-radius: 50%;
-            top: 22px;
+            top: 26px;
             z-index: 1;
-            transition: transform 0.25s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
         .timeline-item:hover::after {
-            transform: scale(1.25);
+            background-color: var(--accent-bright);
+            transform: scale(1.2);
         }
 
         .left { left: 0; }
         .right { left: 50%; }
-        .right::after { left: -9px; }
+        .right::after { left: -7px; }
 
         .timeline-content {
-            padding: 24px;
-            background: var(--glass);
-            backdrop-filter: blur(18px);
-            border-radius: 18px;
+            padding: 22px 24px;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
             border: 1px solid var(--border-subtle);
-            border-left: 4px solid var(--accent);
+            border-left: 3px solid var(--accent);
             box-shadow: var(--shadow-soft);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .timeline-content:hover {
-            transform: translateX(6px) translateY(-2px);
+            transform: translateY(-3px);
             border-color: var(--border-accent);
-            box-shadow: 0 14px 36px rgba(56, 189, 248, 0.16);
         }
 
         /* --- Rapports / Accordion --- */
         .teacher-section {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .teacher-header {
             display: flex;
             align-items: center;
-            padding: 18px 26px;
-            background: var(--glass);
-            backdrop-filter: blur(18px);
-            border-radius: 18px;
+            padding: 18px 24px;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
             box-shadow: var(--shadow-soft);
             cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
             border: 1px solid var(--border-subtle);
         }
 
         .teacher-header:hover {
-            transform: translateY(-3px) scale(1.008);
+            transform: translateY(-2px);
             border-color: var(--border-accent);
-            box-shadow: 0 12px 35px rgba(56, 189, 248, 0.2);
         }
 
         .teacher-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            background: rgba(56, 189, 248, 0.14) !important;
-            border: 1px solid rgba(125, 211, 252, 0.4);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            color: var(--accent-bright) !important;
-            margin-right: 20px;
+            font-size: 1.25rem;
+            color: var(--accent-bright);
+            margin-right: 18px;
             flex-shrink: 0;
-            transition: transform 0.25s ease;
-        }
-
-        .teacher-header:hover .teacher-avatar {
-            transform: scale(1.08);
         }
 
         .documents-container {
             display: none;
-            margin-top: 22px;
-            margin-bottom: 32px;
+            margin-top: 20px;
+            margin-bottom: 30px;
         }
 
         .document-card {
-            background: rgba(7, 13, 22, 0.92);
+            background: var(--bg-elevated);
             border: 1px solid var(--border-subtle);
-            border-radius: 18px;
+            border-radius: 14px;
             overflow: hidden;
             box-shadow: var(--shadow-soft);
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease;
             height: 100%;
             display: flex;
             flex-direction: column;
         }
 
         .document-card:hover {
-            transform: translateY(-5px) scale(1.015);
+            transform: translateY(-4px);
             border-color: var(--border-accent);
-            box-shadow: 0 16px 38px rgba(56, 189, 248, 0.18);
         }
 
         .document-img {
-            height: 155px;
+            height: 150px;
             object-fit: cover;
             width: 100%;
-            background: #060a12;
+            background: #0b111c;
         }
 
         .document-img-container {
-            height: 155px;
+            height: 150px;
             overflow: hidden;
-            background: #060a12;
+            background: #0b111c;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -691,98 +512,96 @@
             color: #ffffff;
             border: none;
             padding: 8px 12px;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 0.84rem;
-            font-weight: 700;
+            font-weight: 600;
             margin-top: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            transition: filter 0.2s ease, transform 0.2s ease;
         }
 
         .btn-download-sm:hover {
-            filter: brightness(1.12);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+            filter: brightness(1.1);
+            transform: translateY(-1px);
             color: #ffffff;
         }
 
         .btn-download-sm.alt-dl {
-            background: rgba(255, 255, 255, 0.06) !important;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(148, 163, 184, 0.08) !important;
+            border: 1px solid var(--border-subtle);
             color: var(--text) !important;
-            font-weight: 600;
         }
 
         .btn-download-sm.alt-dl:hover {
-            border-color: var(--accent-bright);
-            background: rgba(56, 189, 248, 0.2) !important;
+            border-color: var(--border-accent);
+            background: rgba(59, 130, 246, 0.14) !important;
             color: #ffffff !important;
         }
 
         /* --- Veille --- */
         .badge.bg-primary {
-            background: var(--accent-grad) !important;
+            background: var(--accent-deep) !important;
             color: #ffffff !important;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .alert-synth {
-            background: var(--glass);
+            background: var(--bg-card);
             border: 1px solid var(--border-accent);
-            color: #e4e2ea;
-            border-radius: 18px;
-            padding: 26px;
+            color: var(--text);
+            border-radius: 14px;
+            padding: 24px 28px;
         }
 
         /* --- Footer --- */
         footer {
-            background: rgba(5, 8, 15, 0.94);
+            background: #06090f;
             border-top: 1px solid var(--border-subtle);
             color: var(--text);
-            padding: 60px 0 35px;
+            padding: 55px 0 35px;
             position: relative;
             z-index: 2;
         }
 
         .social-icon-btn {
             display: inline-flex;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(125, 211, 252, 0.4);
-            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(15, 23, 36, 0.9);
+            border: 1px solid var(--border-subtle);
+            color: var(--text);
             align-items: center;
             justify-content: center;
-            margin: 0 10px;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, box-shadow 0.22s ease;
+            margin: 0 8px;
+            transition: all 0.2s ease;
             text-decoration: none;
         }
 
         .social-icon-btn:hover {
-            background: var(--accent-grad);
+            background: var(--accent);
+            border-color: var(--accent);
             color: #ffffff;
-            box-shadow: 0 0 24px rgba(56, 189, 248, 0.72);
-            transform: translateY(-4px) scale(1.08);
+            transform: translateY(-3px);
         }
 
         .modal-content {
-            background: #070e1a;
+            background: var(--bg-elevated);
             color: var(--text);
-            border: 1px solid var(--border-accent);
+            border: 1px solid var(--border-subtle);
         }
 
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
-            .hero-img { width: 250px; height: 250px; }
+            .hero-img { width: 240px; height: 240px; }
             .timeline::after { left: 31px; }
             .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
-            .timeline-item::after { left: 22px; }
-            .left::after, .right::after { left: 22px; }
+            .timeline-item::after { left: 24px; }
+            .left::after, .right::after { left: 24px; }
             .right { left: 0; }
             .teacher-header { flex-direction: column; text-align: center; gap: 15px; }
             .teacher-avatar { margin-right: 0; }
@@ -791,28 +610,8 @@
 </head>
 <body data-bs-spy="scroll" data-bs-target="#navbar">
 
-    <!-- CUSTOM CURSOR -->
-    <div class="fx-cursor-core" id="fxCursorCore" aria-hidden="true"></div>
-    <div class="fx-cursor-reticle" id="fxCursorReticle" aria-hidden="true">
-        <svg viewBox="0 0 60 60">
-            <circle class="fx-cursor-ring-circle" cx="30" cy="30" r="21" stroke-dasharray="68 18" />
-            <line class="fx-cursor-tick" x1="30" y1="3" x2="30" y2="8.5" />
-            <line class="fx-cursor-tick" x1="30" y1="51.5" x2="30" y2="57" />
-            <line class="fx-cursor-tick" x1="3" y1="30" x2="8.5" y2="30" />
-            <line class="fx-cursor-tick" x1="51.5" y1="30" x2="57" y2="30" />
-        </svg>
-    </div>
-
-    <!-- SKY, STARS & VIOLET PLANET RIM -->
-    <div class="sky-backdrop" aria-hidden="true">
-        <canvas id="starCanvas"></canvas>
-        <div class="planet-rim-wrap">
-            <canvas id="planetFallbackCanvas" width="1672" height="717"></canvas>
-            <video id="planetVideo" muted playsinline preload="auto"
-                   src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e859f229-8ebd-43fb-a5a0-58006ba75327.mp4">
-            </video>
-        </div>
-    </div>
+    <!-- ARRIERE-PLAN SOBRE & TECHNIQUE -->
+    <div class="sky-backdrop" aria-hidden="true"></div>
 
     <div class="page-content">
         <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
@@ -868,14 +667,14 @@
                     <div class="col-lg-6">
                         <div class="card-glass">
                             <h3 class="fw-bold mb-4">Qui suis-je ?</h3>
-                            <p style="color: #d6d4dc;">Je suis Romain Jacquet, étudiant en BTS Services Informatiques aux Organisations (SIO). Passionné par l'informatique et les nouvelles technologies, je possède une solide formation en maintenance informatique, réseaux et téléphonie, avec plusieurs expériences en entreprise qui m'ont permis de développer mes compétences techniques et professionnelles.</p>
-                            <p class="mb-0" style="color: #d6d4dc;">Je suis titulaire du BAC PRO SN option ARED (mention Bien), du B1 (habilitation électrique), du SST (Sauveteur Secouriste du Travail) et du Brevet des Collèges. Je recherche actuellement une alternance pour mettre en pratique mes compétences.</p>
+                            <p style="color: #cbd5e1;">Je suis Romain Jacquet, étudiant en BTS Services Informatiques aux Organisations (SIO). Passionné par l'informatique et les nouvelles technologies, je possède une solide formation en maintenance informatique, réseaux et téléphonie, avec plusieurs expériences en entreprise qui m'ont permis de développer mes compétences techniques et professionnelles.</p>
+                            <p class="mb-0" style="color: #cbd5e1;">Je suis titulaire du BAC PRO SN option ARED (mention Bien), du B1 (habilitation électrique), du SST (Sauveteur Secouriste du Travail) et du Brevet des Collèges. Je recherche actuellement une alternance pour mettre en pratique mes compétences.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="card-glass">
                             <h3 class="fw-bold mb-4">Infos Personnelles</h3>
-                            <ul class="list-unstyled" style="color: #e2e0ea;">
+                            <ul class="list-unstyled" style="color: #e2e8f0;">
                                 <li class="mb-3"><i class="fas fa-birthday-cake me-3" style="color:var(--accent-bright);"></i> 18 ans</li>
                                 <li class="mb-3"><i class="fas fa-phone me-3" style="color:var(--accent-bright);"></i> 06.31.57.22.39</li>
                                 <li class="mb-3"><i class="fas fa-envelope me-3" style="color:var(--accent-bright);"></i> romain.jacquet1412@orange.fr</li>
@@ -1000,42 +799,42 @@
                         <div class="timeline-content">
                             <h4>Intermarché La Fare</h4>
                             <span class="badge bg-primary rounded-pill mb-2">Juillet - Août 2025</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Mise en rayon</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Mise en rayon</p>
                         </div>
                     </div>
                     <div class="timeline-item right">
                         <div class="timeline-content">
                             <h4>Lycée Saint Joseph - Gap</h4>
                             <span class="badge bg-primary rounded-pill mb-2">Décembre 2024</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Création de VLANs sur Switch (Tagged-Untagged)</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Création de VLANs sur Switch (Tagged-Untagged)</p>
                         </div>
                     </div>
                     <div class="timeline-item left">
                         <div class="timeline-content">
                             <h4>ACI - Gap</h4>
                             <span class="badge bg-primary rounded-pill mb-2">Sept - Oct 2024</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Préparation de poste (PC), Réseau Téléphonie</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Préparation de poste (PC), Réseau Téléphonie</p>
                         </div>
                     </div>
                     <div class="timeline-item right">
                         <div class="timeline-content">
                             <h4>ACI - Gap</h4>
                             <span class="badge bg-primary rounded-pill mb-2">Juin - Juil 2024</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Maintenance informatique, Réseau, Téléphonie, Dépannage</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Maintenance informatique, Réseau, Téléphonie, Dépannage</p>
                         </div>
                     </div>
                     <div class="timeline-item left">
                         <div class="timeline-content">
                             <h4>Sun Valley Systems</h4>
                             <span class="badge bg-primary rounded-pill mb-2">2023</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Maintenance informatique, Soudure sur composant</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Maintenance informatique, Soudure sur composant</p>
                         </div>
                     </div>
                     <div class="timeline-item right">
                         <div class="timeline-content">
                             <h4>In Store Solutions</h4>
                             <span class="badge bg-secondary rounded-pill mb-2">Stage 3ème</span>
-                            <p class="mb-0" style="color:#d6d4dc;">Stage d'observation: Programmation</p>
+                            <p class="mb-0" style="color:#cbd5e1;">Stage d'observation: Programmation</p>
                         </div>
                     </div>
                 </div>
@@ -2181,7 +1980,7 @@
                     </div>
                 </div>
 
-<div class="teacher-section">
+                <div class="teacher-section">
                     <div class="teacher-header" onclick="toggleDocuments('s3-pcc')">
                         <div class="teacher-avatar"><i class="fas fa-certificate"></i></div>
                         <div class="flex-grow-1">
@@ -2267,162 +2066,138 @@
                     </div>
                 </div>
 
-<div class="teacher-section">
-    <div class="teacher-header" onclick="toggleDocuments('s3-sisr')">
-        <div class="teacher-avatar"><i class="fas fa-server"></i></div>
-        <div class="flex-grow-1">
-            <h4 class="mb-0">Option SISR</h4>
-            <p class="mb-0" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
-        </div>
-        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
-    </div>
+                <div class="teacher-section">
+                    <div class="teacher-header" onclick="toggleDocuments('s3-sisr')">
+                        <div class="teacher-avatar"><i class="fas fa-server"></i></div>
+                        <div class="flex-grow-1">
+                            <h4 class="mb-0">Option SISR</h4>
+                            <p class="mb-0" style="color:var(--muted);">Solutions d'Infrastructure, Systèmes et Réseaux</p>
+                        </div>
+                        <button class="btn btn-outline-modern btn-sm rounded-pill"><i class="fas fa-chevron-down"></i> Voir</button>
+                    </div>
 
-    <div id="s3-sisr" class="documents-container">
-        <div class="row g-4">
-
-            <!-- TP01 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://www.bargainhardware.co.uk/media/catalog/product/image/4076526f2/dell-r730xd-26-sff-e5-2680-v4-64gb-h330-ebom.webp" class="document-img" alt="Serveur PowerEdge R730">
-                    <div class="document-content">
-                        <h6>Compte Rendu TP01 - Le serveur de virtualisation PowerEdge R730</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Installation et configuration du serveur</p>
-                        <a href="Compte Rendu TP01 - Le serveur de virtualisation PowerEdge R730.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                    <div id="s3-sisr" class="documents-container">
+                        <div class="row g-4">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://www.bargainhardware.co.uk/media/catalog/product/image/4076526f2/dell-r730xd-26-sff-e5-2680-v4-64gb-h330-ebom.webp" class="document-img" alt="Serveur PowerEdge R730">
+                                    <div class="document-content">
+                                        <h6>Compte Rendu TP01 - Le serveur de virtualisation PowerEdge R730</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Installation et configuration du serveur</p>
+                                        <a href="Compte Rendu TP01 - Le serveur de virtualisation PowerEdge R730.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://www.bargainhardware.co.uk/media/catalog/product/image/4076526f2/dell-r730xd-26-sff-e5-2680-v4-64gb-h330-ebom.webp" class="document-img" alt="Serveur PowerEdge R730">
+                                    <div class="document-content">
+                                        <h6>Compte Rendu TP02 - Création de switches virtuels personnalisés</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Création de switches virtuels personnalisés</p>
+                                        <a href="Compte Rendu TP02 - Création de switches virtuels personnalisés.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://sospc.name/wp-content/uploads/2018/05/Partagez-vos-fichiers-sous-Linux-samba-sospc.name-1-810x562.jpg" class="document-img" alt="SAMBA">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP03 - Installation de SAMBA</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Installation de SAMBA</p>
+                                        <a href="Compte rendu TP03 - Installation de SAMBA.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBYCZCrDAoR-8msVyeTAULJV5lufRrF-dGVT9m45U4ruoN9h0RdbOk78s&s=10" class="document-img" alt="cisco">
+                                    <div class="document-content">
+                                        <h6>Compte renduTP04 - Mise en place d'un point d'accès Wifi</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d'un point d'accès Wifi</p>
+                                        <a href="Compte renduTP04 - Mise en place d'un point d'accès Wifi.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHOxzQeOt9ue7_e_y0yhl7lc1SY3ySogVrI7CLdMwiA6211E4YkscbExo&s=10" class="document-img" alt="Nouveau TP SISR">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP05 - Les sauvegardes_restaurations sur Serveurs Esxi</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Restaurations sur Serveurs Esxi</p>
+                                        <a href="Compte rendu TP05 - Les sauvegardes_restaurations sur Serveurs Esxi.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://nicolaswailly.wp.imt.fr/files/2024/11/logo-glpi.png" class="document-img" alt="TP06 SISR">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP06 - Mise en place de GLPI</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place de GLPI</p>
+                                        <a href="Compte rendu TP06 - Mise en place de GLPI.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa1DGSuZPeJ-5pZGLVcyC3rQAwOFpNsE2GQMbEGGUSgw&s=1010" class="document-img" alt="Nouveau TP SISR">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP 07 - GLPI _ La remontée des informations du parc</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">La remontée des informations du parc</p>
+                                        <a href="Compte rendu TP 07 - GLPI _ La remontée des informations du parc.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://img-0.journaldunet.com/9LHdNvINPCHqMVyOp0ZuQ4ydJws=/1500x/smart/f5abd03528314fea91c760664a8783e6/ccmcms-jdn/39476110.jpg" class="document-img" alt="Serveur DNS dédié">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP08-Mise en place d’un serveur DNS dédié</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d’un serveur DNS dédié</p>
+                                        <a href="Compte rendu TP08-Mise en place d’un serveur DNS dédié.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://geekflare.com/fr/wp-content/uploads/2022/05/mainimage-1.png" class="document-img" alt="Serveur Web/Ftp dédié">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP09 - Mise en place d'un serveur Web/Ftp dédié (ubuntu light)</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d'un serveur Web/Ftp dédié</p>
+                                        <a href="Compte rendu TP09 - Mise en place d'un serveur Web_Ftp dédié (ubuntu light).pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReBzpvsi0Ok4r9kppFVWQDGP1_1BipTPoreY3l97OvQg&s=10" alt="Scripting et Active Directory" class="document-img">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP10 - Scripting et Active Directory</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">Scripting et Active Directory</p>
+                                        <a href="Compte rendu TP10 - Scripting et Active Directory.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="document-card">
+                                    <img src="https://www.golem.de/1502/112378-95079-i_rc.jpg" class="document-img" alt="M0n0wall">
+                                    <div class="document-content">
+                                        <h6>Compte rendu TP 11 - M0n0wall</h6>
+                                        <p class="small flex-grow-1" style="color:var(--muted);">M0n0wall</p>
+                                        <a href="Compte rendu TP 11 - M0n0wall.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- TP02 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://www.bargainhardware.co.uk/media/catalog/product/image/4076526f2/dell-r730xd-26-sff-e5-2680-v4-64gb-h330-ebom.webp" class="document-img" alt="Serveur PowerEdge R730">
-                    <div class="document-content">
-                        <h6>Compte Rendu TP02 - Création de switches virtuels personnalisés</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Création de switches virtuels personnalisés</p>
-                        <a href="Compte Rendu TP02 - Création de switches virtuels personnalisés.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP03 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://sospc.name/wp-content/uploads/2018/05/Partagez-vos-fichiers-sous-Linux-samba-sospc.name-1-810x562.jpg" class="document-img" alt="SAMBA">
-                    <div class="document-content">
-                        <h6>Compte rendu TP03 - Installation de SAMBA</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Installation de SAMBA</p>
-                        <a href="Compte rendu TP03 - Installation de SAMBA.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP04 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBYCZCrDAoR-8msVyeTAULJV5lufRrF-dGVT9m45U4ruoN9h0RdbOk78s&s=10" class="document-img" alt="cisco">
-                    <div class="document-content">
-                        <h6>Compte renduTP04 - Mise en place d'un point d'accès Wifi</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d'un point d'accès Wifi</p>
-                        <a href="Compte renduTP04 - Mise en place d'un point d'accès Wifi.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP05 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHOxzQeOt9ue7_e_y0yhl7lc1SY3ySogVrI7CLdMwiA6211E4YkscbExo&s=10" class="document-img" alt="Nouveau TP SISR">
-                    <div class="document-content">
-                        <h6>Compte rendu TP05 - Les sauvegardes_restaurations sur Serveurs Esxi</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Restaurations sur Serveurs Esxi</p>
-                        <a href="Compte rendu TP05 - Les sauvegardes_restaurations sur Serveurs Esxi.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP06 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://nicolaswailly.wp.imt.fr/files/2024/11/logo-glpi.png" class="document-img" alt="TP06 SISR">
-                    <div class="document-content">
-                        <h6>Compte rendu TP06 - Mise en place de GLPI</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place de GLPI</p>
-                        <a href="Compte rendu TP06 - Mise en place de GLPI.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP07 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa1DGSuZPeJ-5pZGLVcyC3rQAwOFpNsE2GQMbEGGUSgw&s=1010" class="document-img" alt="Nouveau TP SISR">
-                    <div class="document-content">
-                        <h6>Compte rendu TP 07 - GLPI _ La remontée des informations du parc</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">La remontée des informations du parc</p>
-                        <a href="Compte rendu TP 07 - GLPI _ La remontée des informations du parc.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP08 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://img-0.journaldunet.com/9LHdNvINPCHqMVyOp0ZuQ4ydJws=/1500x/smart/f5abd03528314fea91c760664a8783e6/ccmcms-jdn/39476110.jpg" class="document-img" alt="Serveur DNS dédié">
-                    <div class="document-content">
-                        <h6>Compte rendu TP08-Mise en place d’un serveur DNS dédié</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d’un serveur DNS dédié</p>
-                        <a href="Compte rendu TP08-Mise en place d’un serveur DNS dédié.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP09 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://geekflare.com/fr/wp-content/uploads/2022/05/mainimage-1.png" class="document-img" alt="Serveur Web/Ftp dédié">
-                    <div class="document-content">
-                        <h6>Compte rendu TP09 - Mise en place d'un serveur Web/Ftp dédié (ubuntu light)</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Mise en place d'un serveur Web/Ftp dédié</p>
-                        <a href="Compte rendu TP09 - Mise en place d'un serveur Web_Ftp dédié (ubuntu light).pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP10 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReBzpvsi0Ok4r9kppFVWQDGP1_1BipTPoreY3l97OvQg&s=10" alt="Scripting et Active Directory">
-                    <div class="document-content">
-                        <h6>Compte rendu TP10 - Scripting et Active Directory</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">Scripting et Active Directory</p>
-                        <a href="Compte rendu TP10 - Scripting et Active Directory.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TP11 -->
-            <div class="col-md-6 col-lg-4">
-                <div class="document-card">
-                    <img src="https://www.golem.de/1502/112378-95079-i_rc.jpg" class="document-img" alt="M0n0wall">
-                    <div class="document-content">
-                        <h6>Compte rendu TP 11 - M0n0wall</h6>
-                        <p class="small flex-grow-1" style="color:var(--muted);">M0n0wall</p>
-                        <a href="Compte rendu TP 11 - M0n0wall.pdf" download class="btn-download-sm"><i class="fas fa-file-pdf"></i> PDF</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-</div>
-</section>
+        </section>
 
         <section id="veille-technologique" class="reveal">
             <div class="container">
                 <h2 class="section-title">Veille Technologique</h2>
 
-                <!-- EN-TETE AERE -->
                 <div class="text-center mb-5 pb-2">
                     <span class="badge bg-primary rounded-pill px-4 py-2 mb-3 fs-6">
                         <i class="fas fa-calendar-check me-2"></i>Septembre 2025 → 18 Décembre 2026
@@ -2433,7 +2208,6 @@
                     </p>
                 </div>
 
-                <!-- 5 OUTILS SIMPLES DE VEILLE (CLIQUABLES POUR VOIR LA CAPTURE) -->
                 <div class="mb-5 pb-3">
                     <h4 class="fw-bold mb-2 text-center" style="color:var(--accent-bright);">
                         <i class="fas fa-tools me-2"></i>Mes 5 Outils de Veille (Simples & Efficaces)
@@ -2442,7 +2216,7 @@
                     <div class="row g-3 justify-content-center">
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('alertes')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
                                     <i class="fas fa-bell"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">1. Google Alertes</h6>
@@ -2452,7 +2226,7 @@
                         </div>
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('feedly')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
                                     <i class="fas fa-rss"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">2. Feedly</h6>
@@ -2462,7 +2236,7 @@
                         </div>
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('youtube')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
                                     <i class="fab fa-youtube"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">3. YouTube</h6>
@@ -2472,7 +2246,7 @@
                         </div>
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('x')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
                                     <i class="fab fa-x-twitter"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">4. X (Twitter)</h6>
@@ -2482,7 +2256,7 @@
                         </div>
                         <div class="col-6 col-md-4 col-lg">
                             <div class="card-glass text-center p-4 h-100" role="button" onclick="openOutilModal('ia')">
-                                <div class="diploma-icon mb-3" style="width:54px; height:54px; font-size:1.3rem;">
+                                <div class="diploma-icon mb-3" style="width:52px; height:52px; font-size:1.25rem;">
                                     <i class="fas fa-robot"></i>
                                 </div>
                                 <h6 class="fw-bold mb-2">5. ChatGPT / Gemini</h6>
@@ -2493,35 +2267,30 @@
                     </div>
                 </div>
 
-                <!-- BARRE DE RECHERCHE + COMPTEUR -->
                 <div class="row g-3 align-items-center mb-5">
                     <div class="col-lg-8">
                         <div class="input-group">
-                            <span class="input-group-text border-0 px-3" style="background: var(--glass); color: var(--accent-bright); border: 1px solid var(--border-subtle) !important; border-right: none !important; border-radius: 14px 0 0 14px;">
+                            <span class="input-group-text border-0 px-3" style="background: var(--bg-card); color: var(--accent-bright); border: 1px solid var(--border-subtle) !important; border-right: none !important; border-radius: 10px 0 0 10px;">
                                 <i class="fas fa-search"></i>
                             </span>
                             <input type="text" id="veilleSearch" class="form-control border-0 text-white shadow-none py-3"
-                                   style="background: var(--glass); border: 1px solid var(--border-subtle) !important; border-left: none !important; border-radius: 0 14px 14px 0;"
+                                   style="background: var(--bg-card); border: 1px solid var(--border-subtle) !important; border-left: none !important; border-radius: 0 10px 10px 0;"
                                    placeholder="Rechercher un sujet, une date ou une source (ex: ANSSI, MCP, DeepSeek, AD)...">
                         </div>
                     </div>
                     <div class="col-lg-4 text-lg-end text-center">
-                        <div class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill" style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--border-accent);">
+                        <div class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill" style="background: rgba(59, 130, 246, 0.1); border: 1px solid var(--border-accent);">
                             <i class="fas fa-layer-group" style="color:var(--accent-bright);"></i>
                             <span class="small"><strong id="veilleCount" class="text-white fs-6">0</strong> actualités (du + récent au + ancien)</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- FLUX CONTINU AERE (CHRONOLOGIQUE INVERSE) -->
-                <div id="veilleFeed" class="mx-auto mb-5" style="max-width: 960px;">
-                    <!-- Rempli automatiquement par le script ci-dessous -->
-                </div>
+                <div id="veilleFeed" class="mx-auto mb-5" style="max-width: 960px;"></div>
 
-                <!-- SYNTHESE FINALE -->
                 <div class="alert-synth mx-auto" style="max-width: 960px;">
                     <h5 class="fw-bold mb-2" style="color:var(--accent-bright);"><i class="fas fa-lightbulb me-2"></i>Synthèse de Veille (Septembre 2025 – Décembre 2026)</h5>
-                    <p class="mb-0" style="color: #d8d6de;">
+                    <p class="mb-0" style="color: #cbd5e1;">
                         En suivant l'actualité une fois par semaine depuis septembre 2025, on observe une transition nette : fin <strong>2025</strong>, l'IA s'est démocratisée en <em>local et open-source</em> avec des modèles de raisonnement puissants, puis en <strong>2026</strong>, elle est devenue <em>autonome</em> dans la gestion des systèmes et réseaux. Pour un futur administrateur SISR, le défi n'est plus seulement d'utiliser l'IA, mais de <strong>sécuriser ses accès</strong>, de <strong>protéger les données internes</strong> et de <strong>défendre le SI</strong> contre des cyberattaques également automatisées par l'IA.
                     </p>
                 </div>
@@ -2550,9 +2319,9 @@
                 </div>
                 <div class="modal-body p-4">
                     <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1159&q=80" class="img-fluid rounded-4 mb-4" alt="Film">
-                    <p style="color:#d6d4dc;">Participation à la conception du film sur la Resistance Haut-Alpine avec le Lycée Poutrain.</p>
+                    <p style="color:#cbd5e1;">Participation à la conception du film sur la Resistance Haut-Alpine avec le Lycée Poutrain.</p>
                     <h6>Mes missions :</h6>
-                    <ul style="color:#d6d4dc;">
+                    <ul style="color:#cbd5e1;">
                         <li>Conception et réalisation</li>
                         <li>Travail d'équipe</li>
                         <li>Techniques audiovisuelles</li>
@@ -2562,7 +2331,6 @@
         </div>
     </div>
 
-    <!-- MODALE CAPTURE PARAMETRAGE OUTIL DE VEILLE -->
     <div class="modal fade" id="outilModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content rounded-4 overflow-hidden">
@@ -2572,7 +2340,7 @@
                 </div>
                 <div class="modal-body p-4 text-center">
                     <img id="outilModalImg" src="" alt="Capture d'écran paramétrage" class="img-fluid rounded-3 mb-3 border border-secondary border-opacity-25">
-                    <p id="outilModalDesc" class="mb-0 small" style="color:#d6d4dc;"></p>
+                    <p id="outilModalDesc" class="mb-0 small" style="color:#cbd5e1;"></p>
                 </div>
             </div>
         </div>
@@ -2580,165 +2348,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Custom Cursor Tracking, Magnetic Buttons & Ripple
-        (function initMetCursor() {
-            const core = document.getElementById('fxCursorCore');
-            const reticle = document.getElementById('fxCursorReticle');
-            if (!core || !reticle || !window.matchMedia('(pointer: fine)').matches) return;
-
-            let targetX = window.innerWidth / 2;
-            let targetY = window.innerHeight / 2;
-            let ringX = targetX;
-            let ringY = targetY;
-            let activeMagnet = null;
-
-            const magnetSelector = '.btn, .btn-modern, .btn-outline-modern, .social-icon-btn';
-            const hoverSelector = 'a, button, .btn, .card-glass, .teacher-header, .document-card, .timeline-content, .nav-link, .hero-badge';
-
-            window.addEventListener('mousemove', (e) => {
-                const magnetEl = e.target.closest(magnetSelector);
-                if (magnetEl) {
-                    const rect = magnetEl.getBoundingClientRect();
-                    const centerX = rect.left + rect.width / 2;
-                    const centerY = rect.top + rect.height / 2;
-                    const pull = 0.22;
-                    targetX = e.clientX + (centerX - e.clientX) * pull;
-                    targetY = e.clientY + (centerY - e.clientY) * pull;
-
-                    if (activeMagnet && activeMagnet !== magnetEl) {
-                        activeMagnet.style.transform = '';
-                    }
-                    activeMagnet = magnetEl;
-                    const dx = (e.clientX - centerX) * 0.14;
-                    const dy = (e.clientY - centerY) * 0.14;
-                    magnetEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-                } else {
-                    if (activeMagnet) {
-                        activeMagnet.style.transform = '';
-                        activeMagnet = null;
-                    }
-                    targetX = e.clientX;
-                    targetY = e.clientY;
-                }
-
-                core.style.left = e.clientX + 'px';
-                core.style.top = e.clientY + 'px';
-            });
-
-            function loop() {
-                ringX += (targetX - ringX) * 0.15;
-                ringY += (targetY - ringY) * 0.15;
-                reticle.style.left = ringX.toFixed(1) + 'px';
-                reticle.style.top = ringY.toFixed(1) + 'px';
-                requestAnimationFrame(loop);
-            }
-            requestAnimationFrame(loop);
-
-            document.addEventListener('mouseover', (e) => {
-                if (e.target.closest(hoverSelector)) {
-                    document.body.classList.add('fx-cursor-hover');
-                }
-            });
-
-            document.addEventListener('mouseout', (e) => {
-                if (e.target.closest(hoverSelector)) {
-                    document.body.classList.remove('fx-cursor-hover');
-                }
-            });
-
-            window.addEventListener('mousedown', (e) => {
-                document.body.classList.add('fx-cursor-down');
-                const ripple = document.createElement('div');
-                ripple.className = 'fx-click-ripple';
-                ripple.style.left = e.clientX + 'px';
-                ripple.style.top = e.clientY + 'px';
-                document.body.appendChild(ripple);
-                ripple.addEventListener('animationend', () => ripple.remove());
-            });
-
-            window.addEventListener('mouseup', () => {
-                document.body.classList.remove('fx-cursor-down');
-            });
-        })();
-
-        // Starfield & Violet Planet Fallback Canvas
-        const starCanvas = document.getElementById('starCanvas');
-        const starCtx = starCanvas.getContext('2d');
-        const planetFallbackCanvas = document.getElementById('planetFallbackCanvas');
-        const planetCtx = planetFallbackCanvas.getContext('2d');
-        const planetVideo = document.getElementById('planetVideo');
-
-        function drawStars() {
-            const w = starCanvas.width = window.innerWidth;
-            const h = starCanvas.height = window.innerHeight;
-            starCtx.fillStyle = '#000000';
-            starCtx.fillRect(0, 0, w, h);
-
-            let seed = 1337;
-            const rand = () => {
-                seed = (seed * 16807) % 2147483647;
-                return (seed - 1) / 2147483646;
-            };
-
-            const count = Math.floor((w * h) / 4800);
-            for (let i = 0; i < count; i++) {
-                const x = rand() * w;
-                const y = rand() * h;
-                const r = rand() < 0.85 ? 0.8 : 1.45;
-                const alpha = (0.25 + rand() * 0.75).toFixed(2);
-                starCtx.fillStyle = `rgba(247, 247, 248, ${alpha})`;
-                starCtx.beginPath();
-                starCtx.arc(x, y, r, 0, Math.PI * 2);
-                starCtx.fill();
-            }
-        }
-
-        function drawPlanetFallback() {
-            const w = planetFallbackCanvas.width;
-            const h = planetFallbackCanvas.height;
-            planetCtx.clearRect(0, 0, w, h);
-            const cx = w / 2;
-            const cy = 1480;
-            const radius = 1260;
-            const grad = planetCtx.createRadialGradient(cx, cy, radius - 140, cx, cy, radius + 90);
-            grad.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
-            grad.addColorStop(0.45, 'rgba(122, 28, 248, 0.25)');
-            grad.addColorStop(0.66, 'rgba(160, 32, 255, 0.88)');
-            grad.addColorStop(0.71, 'rgba(232, 160, 255, 0.96)');
-            grad.addColorStop(0.78, 'rgba(147, 18, 255, 0.36)');
-            grad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
-            planetCtx.fillStyle = grad;
-            planetCtx.fillRect(0, 0, w, h);
-        }
-
-        drawStars();
-        drawPlanetFallback();
-        window.addEventListener('resize', drawStars);
-
-        // Seamless video crossfade loop
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!prefersReduced && planetVideo && window.innerWidth > 900) {
-            planetVideo.addEventListener('loadeddata', () => {
-                planetVideo.classList.add('ready');
-                planetVideo.play().catch(() => {});
-            });
-            planetVideo.addEventListener('timeupdate', () => {
-                if (!planetVideo.duration) return;
-                const remaining = planetVideo.duration - planetVideo.currentTime;
-                if (remaining <= 0.9) {
-                    planetVideo.style.opacity = Math.max(0.25, remaining / 0.9).toFixed(2);
-                } else if (planetVideo.currentTime < 0.9) {
-                    planetVideo.style.opacity = Math.min(1, 0.25 + (planetVideo.currentTime / 0.9) * 0.75).toFixed(2);
-                } else {
-                    planetVideo.style.opacity = '1';
-                }
-            });
-            planetVideo.addEventListener('ended', () => {
-                planetVideo.currentTime = 0;
-                planetVideo.play().catch(() => {});
-            });
-        }
-
         // Scroll Reveal
         function reveal() {
             var reveals = document.querySelectorAll(".reveal");
@@ -2770,7 +2379,7 @@
                 el.style.display = 'none';
             } else {
                 el.style.display = 'block';
-                el.style.animation = 'fadeInUp 0.5s ease';
+                el.style.animation = 'fadeInUp 0.4s ease';
             }
         }
 
@@ -2839,7 +2448,7 @@
             }
         });
 
-        // Modale des captures d'écran de paramétrage des 5 outils les plus simples
+        // Modale des captures d'écran de paramétrage des 5 outils
         const outilsConfig = {
             alertes: {
                 title: "1. Paramétrage Google Alertes",
@@ -2878,7 +2487,7 @@
             modal.show();
         }
 
-        // Veille Technologique hebdomadaire avec liens d'articles exacts sur chaque fiche
+        // Veille Technologique hebdomadaire
         (function initVeilleHebdo() {
             const themes = [
                 { titre: "Gouvernance & sécurisation des agents IA (MCP)", source: "ANSSI", url: "https://cyber.gouv.fr/enjeux-technologiques/intelligence-artificielle/", icon: "fa-shield-alt", impact: "Cloisonner les droits et privilèges des agents IA connectés aux serveurs et APIs du SI." },
@@ -2896,8 +2505,8 @@
             ];
 
             const moisFr = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-            const startDate = new Date(2025, 8, 5);   // 5 septembre 2025
-            const endDate = new Date(2026, 11, 18);   // 18 décembre 2026
+            const startDate = new Date(2025, 8, 5);
+            const endDate = new Date(2026, 11, 18);
             const entries = [];
 
             let current = new Date(startDate);
@@ -2924,7 +2533,6 @@
                 idx++;
             }
 
-            // Du plus récent en haut au plus ancien en bas
             entries.reverse();
 
             const feedEl = document.getElementById('veilleFeed');
@@ -2958,7 +2566,7 @@
                         html += `
                             <div class="d-flex align-items-center gap-3 my-4 pt-2">
                                 <span class="badge bg-primary rounded-pill px-4 py-2 fs-6">${item.year}</span>
-                                <div style="flex-grow:1; height:1px; background: linear-gradient(90deg, rgba(56,189,248,0.5), transparent);"></div>
+                                <div style="flex-grow:1; height:1px; background: linear-gradient(90deg, var(--border-accent), transparent);"></div>
                             </div>
                         `;
                     }
@@ -2967,7 +2575,7 @@
                         <div class="card-glass p-4 mb-3">
                             <div class="row align-items-center g-3">
                                 <div class="col-md-3 col-lg-2 text-md-center">
-                                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(56, 189, 248, 0.14); color: var(--accent-bright); border: 1px solid rgba(125, 211, 252, 0.35);">
+                                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(59, 130, 246, 0.12); color: var(--accent-bright); border: 1px solid rgba(59, 130, 246, 0.3);">
                                         ${item.dateLabel}
                                     </span>
                                 </div>
@@ -2978,11 +2586,11 @@
                                         </h5>
                                         <a href="${item.url}" target="_blank" rel="noopener noreferrer"
                                            class="small px-3 py-1 rounded-pill text-decoration-none"
-                                           style="background: rgba(56, 189, 248, 0.12); color: var(--accent-bright); border: 1px solid rgba(125, 211, 252, 0.35);">
+                                           style="background: rgba(59, 130, 246, 0.1); color: var(--accent-bright); border: 1px solid rgba(59, 130, 246, 0.3);">
                                             ${item.source} <i class="fas fa-external-link-alt ms-1" style="font-size:0.75rem;"></i>
                                         </a>
                                     </div>
-                                    <p class="mb-0 small" style="color: #d8d6de; line-height: 1.65;">
+                                    <p class="mb-0 small" style="color: #cbd5e1; line-height: 1.65;">
                                         <strong style="color:var(--accent-bright);">Impact SISR :</strong> ${item.impact}
                                     </p>
                                 </div>
