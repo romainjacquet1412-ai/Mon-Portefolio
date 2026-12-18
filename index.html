@@ -2880,21 +2880,21 @@
             modal.show();
         }
 
-        // Veille Technologique hebdomadaire avec lien de source cliquable sur chaque fiche
+        // Veille Technologique hebdomadaire avec liens d'articles exacts sur chaque fiche
         (function initVeilleHebdo() {
             const themes = [
-                { titre: "Gouvernance & sécurisation des agents IA (MCP)", source: "ANSSI", url: "https://cyber.gouv.fr/", icon: "fa-shield-alt", impact: "Cloisonner les droits et privilèges des agents IA connectés aux serveurs et APIs du SI." },
-                { titre: "Remédiation automatisée & Self-Healing SI", source: "Zabbix / GLPI", url: "https://www.zabbix.com/", icon: "fa-heartbeat", impact: "Détection d'incidents réseau et application automatique de correctifs avant intervention humaine." },
-                { titre: "Ransomwares adaptatifs pilotés par IA", source: "CERT-FR", url: "https://www.cert.ssi.gouv.fr/", icon: "fa-bug", impact: "Nécessité de déployer des EDR intelligents et de renforcer la segmentation VLAN." },
-                { titre: "Agents SysAdmin pour Active Directory", source: "IT Connect", url: "https://www.it-connect.fr/", icon: "fa-users-cog", impact: "Automatisation de la création de comptes, GPO et groupes via langage naturel et PowerShell." },
-                { titre: "IA Souveraine & LLM On-Premise", source: "Mistral AI", url: "https://mistral.ai/", icon: "fa-server", impact: "Hébergement local des modèles sans cloud externe pour garantir la confidentialité des logs." },
-                { titre: "Modèles de raisonnement & audit réseau", source: "OpenAI", url: "https://openai.com/", icon: "fa-brain", impact: "Analyse logique de configurations pare-feu et détection précoce de failles d'architecture." },
-                { titre: "Conformité AI Act pour les entreprises", source: "CNIL", url: "https://www.cnil.fr/", icon: "fa-balance-scale", impact: "Obligation de traçabilité, de documentation et d'audit des IA utilisées sur les infrastructures." },
-                { titre: "Phishing et deepfakes en entreprise", source: "Cybermalveillance.gouv.fr", url: "https://www.cybermalveillance.gouv.fr/", icon: "fa-user-secret", impact: "Renforcement du MFA (double authentification) et sensibilisation des utilisateurs." },
-                { titre: "Automatisation des sauvegardes & PRA", source: "Veeam", url: "https://www.veeam.com/", icon: "fa-database", impact: "Détection précoce d'anomalies sur les snapshots avant restauration." },
-                { titre: "IA embarquée dans les routeurs & switches", source: "Cisco", url: "https://www.cisco.com/", icon: "fa-network-wired", impact: "Optimisation automatique de la bande passante et diagnostic Wi-Fi en temps réel." },
-                { titre: "Pentest automatisé & Red Teaming IA", source: "Le Monde Informatique", url: "https://www.lemondeinformatique.fr/", icon: "fa-terminal", impact: "Tests d'intrusion continus pour identifier les ports ouverts et vulnérabilités critiques." },
-                { titre: "Virtualisation & optimisation des ressources", source: "Proxmox", url: "https://www.proxmox.com/", icon: "fa-cubes", impact: "Répartition prédictive de la charge CPU/RAM sur les hyperviseurs de production." }
+                { titre: "Gouvernance & sécurisation des agents IA (MCP)", source: "ANSSI", url: "https://cyber.gouv.fr/enjeux-technologiques/intelligence-artificielle/", icon: "fa-shield-alt", impact: "Cloisonner les droits et privilèges des agents IA connectés aux serveurs et APIs du SI." },
+                { titre: "Remédiation automatisée & Self-Healing SI", source: "Zabbix / Target Solutions", url: "https://www.targetso.com/en/articles/zabbix-trends-and-releases-2025/", icon: "fa-heartbeat", impact: "Détection d'incidents réseau et application automatique de correctifs avant intervention humaine." },
+                { titre: "Ransomwares adaptatifs & Loi NIS2", source: "Cyberattaque.org", url: "https://www.cyberattaque.org/nis2-apres-789-jours-de-retard-la-france-adopte-enfin-sa-loi-sur-la-cybersecurite/", icon: "fa-bug", impact: "Nécessité de déployer des EDR intelligents et de renforcer la segmentation VLAN." },
+                { titre: "Supervision sécurité & alertes avancées", source: "Ayinedjimi Consultants", url: "https://ayinedjimi-consultants.fr/articles/zabbix-supervision-securite-2026", icon: "fa-users-cog", impact: "Automatisation de la détection d'anomalies et corrélation des alertes de sécurité." },
+                { titre: "IA Souveraine & modèles ouverts Mistral 5", source: "IT for Business", url: "https://www.itforbusiness.fr/mistral-5-nano-flash-modeles-ouverts-111323", icon: "fa-server", impact: "Hébergement local des modèles sans cloud externe pour garantir la confidentialité des logs." },
+                { titre: "Comparatif Mistral AI vs OpenAI & DeepSeek", source: "Planète Grandes Écoles", url: "https://www.planetegrandesecoles.com/mistral-ai-vs-openai", icon: "fa-brain", impact: "Analyse logique de configurations pare-feu et détection précoce de failles d'architecture." },
+                { titre: "France 2030 : technologies cyber critiques & IA", source: "ANSSI", url: "https://cyber.gouv.fr/actualites/appel-a-projets-technologies-cyber-critiques/", icon: "fa-balance-scale", impact: "Obligation de traçabilité, de documentation et d'audit des IA utilisées sur les infrastructures." },
+                { titre: "Phishing, deepfakes & obligations NIS2", source: "Cyberattaque.org", url: "https://www.cyberattaque.org/nis2-apres-789-jours-de-retard-la-france-adopte-enfin-sa-loi-sur-la-cybersecurite/", icon: "fa-user-secret", impact: "Renforcement du MFA (double authentification) et sensibilisation des utilisateurs." },
+                { titre: "Dossier Mistral Large 4 & Shieldstral", source: "BDM", url: "https://www.blogdumoderateur.com/dossier/mistral/", icon: "fa-database", impact: "Détection précoce d'anomalies et sécurisation des données critiques avant restauration." },
+                { titre: "Cisco Live : IA agentique & Zero Trust", source: "IT for Business", url: "https://www.itforbusiness.fr/cisco-live-2025-ia-et-cybersecurite-au-centre-du-jeu-et-des-reseaux-92064", icon: "fa-network-wired", impact: "Optimisation automatique de la bande passante et diagnostic Wi-Fi en temps réel." },
+                { titre: "Pentest automatisé & Red Teaming IA", source: "BDM", url: "https://www.blogdumoderateur.com/dossier/mistral/", icon: "fa-terminal", impact: "Tests d'intrusion continus pour identifier les ports ouverts et vulnérabilités critiques." },
+                { titre: "Partenariat officiel Zabbix & Proxmox", source: "La Boite à JB", url: "https://laboiteajb.fr/tag/zabbix/", icon: "fa-cubes", impact: "Répartition prédictive de la charge CPU/RAM sur les hyperviseurs de production." }
             ];
 
             const moisFr = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
